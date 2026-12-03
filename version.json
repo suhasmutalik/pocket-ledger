@@ -1,1 +1,1 @@
-{"bid": "2026-11-24 02:50:21", "v": 164, "title": "Balanced splits", "notes": ["After Suggest a split, changing one pot makes the other pots adjust so the total stays the same.", "A tick box turns this on or off, so you can still split freely."]}
+{"bid": "2026-12-03 06:50:19", "v": 165, "title": "Trip dates fully visible", "notes": ["The trip status line now wraps instead of being cut off.", "Upcoming trips show the start date and days to go; the full dates are on the line below."]}
