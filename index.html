@@ -750,7 +750,7 @@ html.sky #sheet .card, html.sky #sheet .fold { background: var(--surface); }
 <nav class="tabs" aria-label="Sections"><div class="in" id="tabs"></div></nav>
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="sheet" hidden></div>
-<script>window.__OFFLINE__ = true; window.__BUILD__ = '03 Dec 06:50'; window.__BUILDMS__ = 1796309419369; window.__BID__ = '2026-12-03 06:50:19'; window.__VER__ = 165; window.__NOTES__ = [{"v": 165, "date": "2026-12-03", "title": "Trip dates fully visible", "notes": ["The trip status line now wraps instead of being cut off.", "Upcoming trips show the start date and days to go; the full dates are on the line below."]}, {"v": 164, "date": "2026-11-24", "title": "Balanced splits", "notes": ["After Suggest a split, changing one pot makes the other pots adjust so the total stays the same.", "A tick box turns this on or off, so you can still split freely."]}, {"v": 163, "date": "2026-11-24", "title": "Savings refill plan", "notes": ["After a wish is bought with savings, a refill plan is made: a monthly amount on a day you choose.", "It shows in the calendar, in Coming up, and in Budget under Savings refill plan, and it takes money off Free to spend.", "Change the amount or day, skip a month, stop the plan, or put money back early at any time."]}];</script>
+<script>window.__OFFLINE__ = true; window.__BUILD__ = '03 Dec 07:06'; window.__BUILDMS__ = 1796310408467; window.__BID__ = '2026-12-03 07:06:48'; window.__VER__ = 166; window.__NOTES__ = [{"v": 166, "date": "2026-12-03", "title": "Filter by account or card", "notes": ["Spending has a new filter: Account or card, with how many entries each has.", "Also: Credit card (all) and No account set.", "The search box now also finds card names."]}, {"v": 165, "date": "2026-12-03", "title": "Trip dates fully visible", "notes": ["The trip status line now wraps instead of being cut off.", "Upcoming trips show the start date and days to go; the full dates are on the line below."]}, {"v": 164, "date": "2026-11-24", "title": "Balanced splits", "notes": ["After Suggest a split, changing one pot makes the other pots adjust so the total stays the same.", "A tick box turns this on or off, so you can still split freely."]}];</script>
 <script>
 /* Pocket Ledger logic: pure functions, no DOM. */
 (function (root) {
@@ -3401,10 +3401,11 @@ function activityHTML() {
   if (sp.view === 'charts') return seg + dailyChartsHTML('run') + catBreakHTML() + flowHTML() + compareHTML() + heatHTML();
   const range = sp.view === 'range';
   const filters = '<section><div class="card pad stack">' +
-    '<div class="grid2"><label>Search<input id="q" type="search" placeholder="Merchant or category" value="' + esc(filt.q) + '"></label>' +
+    '<div class="grid2"><label>Search<input id="q" type="search" placeholder="Name, card…" value="' + esc(filt.q) + '"></label>' +
     '<label>Category<select id="fcat"><option value="">All</option>' + L.allCatsOf(S.profile).map(function (c) { return '<option' + (c === filt.cat ? ' selected' : '') + '>' + c + '</option>'; }).join('') + '</select></label></div>' +
     '<div class="grid2"><label>Show<select id="fkind"><option value="">All entries</option><option value="trip"' + (filt.kind === 'trip' ? ' selected' : '') + '>Trip entries</option><option value="everyday"' + (filt.kind === 'everyday' ? ' selected' : '') + '>Everyday only</option></select></label>' +
     '<label>Sort by<select id="fsort">' + [['new', 'Latest first'], ['old', 'Oldest first'], ['big', 'Biggest amount'], ['small', 'Smallest amount'], ['az', 'Merchant A to Z']].map(function (x) { return '<option value="' + x[0] + '"' + (actSort === x[0] ? ' selected' : '') + '>' + x[1] + '</option>'; }).join('') + '</select></label></div>' +
+    '<label>Account or card<select id="fcard"><option value="">All accounts and cards</option>' + (function () { const cs = {}; allTx().forEach(function (x) { if (x.card) cs[x.card] = (cs[x.card] || 0) + 1; }); const names = Object.keys(cs).sort(function (a, b) { return cs[b] - cs[a]; }); return names.map(function (n) { return '<option value="' + esc(n) + '"' + (filt.card === n ? ' selected' : '') + '>' + esc(n) + ' (' + cs[n] + ')</option>'; }).join('') + '<option value="__credit"' + (filt.card === '__credit' ? ' selected' : '') + '>Credit card (all)</option><option value="__none"' + (filt.card === '__none' ? ' selected' : '') + '>No account set</option>'; })() + '</select></label>' +
     '<button class="btn ' + (sel.on ? '' : 'ghost') + '" style="width:100%" data-act="sel-toggle-mode">' + (sel.on ? 'Done selecting' : 'Select entries') + '</button>' +
     '<label class="inline"><input type="checkbox" id="fall"' + (filt.all ? ' checked' : '') + '> Search all months, not just this one</label><div class="muted small mono" id="actsum"></div></div></section>' +
     '<section><div class="card list" id="actList"></div></section>' + selBarHTML() + (sel.on ? '<div style="height:110px"></div>' : '');
@@ -3438,7 +3439,8 @@ function updateActList() {
     if (filt.cat && t.c !== filt.cat) return false;
     if (filt.kind === 'trip' && !t.tr) return false;
     if (filt.kind === 'everyday' && t.tr) return false;
-    if (filt.q) { const q = filt.q.toLowerCase(); if ((t.m + ' ' + t.c).toLowerCase().indexOf(q) === -1) return false; }
+    if (filt.card === '__none') { if (t.card) return false; } else if (filt.card === '__credit') { if (!(t.card && L.isCredit(S.profile, t.card))) return false; } else if (filt.card && t.card !== filt.card) return false;
+    if (filt.q) { const q = filt.q.toLowerCase(); if ((t.m + ' ' + t.c + ' ' + (t.card || '')).toLowerCase().indexOf(q) === -1) return false; }
     return true;
   });
   const pos = new Map(); actTx().forEach(function (t, i) { pos.set(t.id, i); });
@@ -4018,7 +4020,7 @@ function enterView(snap) {
   demo = false;
   VIEWING = { name: snap.name || 'Shared', saved: snap.saved || L.today() };
   dirty.profile = false; dirty.months = {};
-  applyPeriod(); viewKey = NOW_KEY; filt = { q: '', cat: '', all: false }; sp.view = 'month'; catSel = '';
+  applyPeriod(); viewKey = NOW_KEY; filt = { q: '', cat: '', card: '', all: false }; sp.view = 'month'; catSel = '';
   tab = 'home'; history.replaceState(null, '', '#home'); render(); updateBanner(); window.scrollTo(0, 0);
 }
 function exitView() {
@@ -4086,7 +4088,7 @@ function addTapsBulk(text) {
   });
   if (latest) viewKey = L.periodKeyOf(latest) > NOW_KEY ? NOW_KEY : L.periodKeyOf(latest);
   toast('Added ' + n + (n === 1 ? ' tap' : ' taps') + (dup ? ', ' + dup + ' already there' : '') + (bad ? ', ' + bad + ' not understood' : ''));
-  if (n) { tab = 'activity'; filt = { q: '', cat: '', all: false }; history.replaceState(null, '', '#activity'); }
+  if (n) { tab = 'activity'; filt = { q: '', cat: '', card: '', all: false }; history.replaceState(null, '', '#activity'); }
   render();
 }
 function addHTML() {
@@ -4836,7 +4838,7 @@ function doAddFromTap(p) {
   });
   inboxLog(p.id, 'added', p.merchant + ' ' + (p.cur ? p.cur + ' ' : '') + p.amount);
   viewKey = L.periodKeyOf(p.date) > NOW_KEY ? NOW_KEY : L.periodKeyOf(p.date);
-  tab = 'activity'; filt = { q: '', cat: '', all: false };
+  tab = 'activity'; filt = { q: '', cat: '', card: '', all: false };
   clearLinkUrl('#activity');
   render();
 }
@@ -5720,7 +5722,7 @@ function onAction(act, el) {
       if (blocked) toast('Set the exchange rate in Budget first');
       IMP = null;
       viewKey = L.periodKeyOf(latest) > NOW_KEY ? NOW_KEY : L.periodKeyOf(latest);
-      filt = { q: '', cat: '', all: false };
+      filt = { q: '', cat: '', card: '', all: false };
       setTab('activity');
       toast('Imported ' + rows.length + (rows.length === 1 ? ' entry' : ' entries'), undoImport(impIds));
       break;
@@ -6023,6 +6025,7 @@ document.addEventListener('change', function (e) {
   if (id === 'fall') { filt.all = el.checked; updateActList(); return; }
   if (id === 'fcat') { filt.cat = el.value; updateActList(); return; }
   if (id === 'fkind') { filt.kind = el.value; updateActList(); return; }
+  if (id === 'fcard') { filt.card = el.value; updateActList(); return; }
   if (id === 'payday') { const v = Math.max(1, Math.min(28, parseInt(el.value, 10) || 1)); mutate(function () { S.profile.payDay = v; markProfile(); }); applyPeriod(); viewKey = NOW_KEY; render(); return; }
   if (id === 'incomemax') { const v = parseFloat(el.value); mutate(function () { S.profile.incomeMax = isNaN(v) || v < 0 ? 0 : v; markProfile(); }); render(); return; }
   if (id === 'income') { const v = parseFloat(el.value); mutate(function () { S.profile.income = isNaN(v) || v < 0 ? 0 : v; markProfile(); }); render(); return; }

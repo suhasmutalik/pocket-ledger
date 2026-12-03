@@ -1,1 +1,1 @@
-{"bid": "2026-12-03 06:50:19", "v": 165, "title": "Trip dates fully visible", "notes": ["The trip status line now wraps instead of being cut off.", "Upcoming trips show the start date and days to go; the full dates are on the line below."]}
+{"bid": "2026-12-03 07:06:48", "v": 166, "title": "Filter by account or card", "notes": ["Spending has a new filter: Account or card, with how many entries each has.", "Also: Credit card (all) and No account set.", "The search box now also finds card names."]}
