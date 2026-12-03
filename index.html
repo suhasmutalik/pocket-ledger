@@ -750,7 +750,7 @@ html.sky #sheet .card, html.sky #sheet .fold { background: var(--surface); }
 <nav class="tabs" aria-label="Sections"><div class="in" id="tabs"></div></nav>
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="sheet" hidden></div>
-<script>window.__OFFLINE__ = true; window.__BUILD__ = '03 Dec 07:06'; window.__BUILDMS__ = 1796310408467; window.__BID__ = '2026-12-03 07:06:48'; window.__VER__ = 166; window.__NOTES__ = [{"v": 166, "date": "2026-12-03", "title": "Filter by account or card", "notes": ["Spending has a new filter: Account or card, with how many entries each has.", "Also: Credit card (all) and No account set.", "The search box now also finds card names."]}, {"v": 165, "date": "2026-12-03", "title": "Trip dates fully visible", "notes": ["The trip status line now wraps instead of being cut off.", "Upcoming trips show the start date and days to go; the full dates are on the line below."]}, {"v": 164, "date": "2026-11-24", "title": "Balanced splits", "notes": ["After Suggest a split, changing one pot makes the other pots adjust so the total stays the same.", "A tick box turns this on or off, so you can still split freely."]}];</script>
+<script>window.__OFFLINE__ = true; window.__BUILD__ = '03 Dec 07:12'; window.__BUILDMS__ = 1796310730857; window.__BID__ = '2026-12-03 07:12:10'; window.__VER__ = 167; window.__NOTES__ = [{"v": 167, "date": "2026-12-03", "title": "Tidy accounts and cards", "notes": ["New: Tidy accounts and cards, under the Spending filters.", "It lists every card name found, with entry counts and examples, and lets you merge each into a real account.", "You can enter your real credit card's last 4 digits, and the app shows it.", "Merged names are remembered for new entries."]}, {"v": 166, "date": "2026-12-03", "title": "Filter by account or card", "notes": ["Spending has a new filter: Account or card, with how many entries each has.", "Also: Credit card (all) and No account set.", "The search box now also finds card names."]}, {"v": 165, "date": "2026-12-03", "title": "Trip dates fully visible", "notes": ["The trip status line now wraps instead of being cut off.", "Upcoming trips show the start date and days to go; the full dates are on the line below."]}];</script>
 <script>
 /* Pocket Ledger logic: pure functions, no DOM. */
 (function (root) {
@@ -2841,7 +2841,7 @@ function catIcon(t) {
 function txRow(t) {
   const inc = t.c === 'Income';
   return '<button class="tx" data-act="edit-tx" data-id="' + esc(t.id) + '">' + catIcon(t) + '<span class="tx-main"><span class="tx-m">' + esc(t.m) + '</span>' +
-    '<span class="tx-sub">' + L.dateLabel(t.d) + ' &middot; <span class="chip">' + esc(t.c) + '</span>' + (t.src === 'tap' ? '<span class="tag">Apple Pay</span>' : '') + (t.reimb ? '<span class="tag">Paid back</span>' : '') + (t.fundDone ? '<span class="tag" data-act="goto-pot" data-id="' + esc((t.fund || '').slice(2)) + '">From ' + esc(potName((t.fund || '').slice(2))) + ' &rsaquo;</span>' : '') + (t.card ? '<span class="tag">' + (L.isCredit(S.profile, t.card) ? 'Credit card' : esc(t.card)) + '</span>' : '') + (t.src === 'bill' ? '<span class="tag">Bill</span>' : '') + (t.c === 'Income' && t.it && t.it !== 'base' ? '<span class="tag">' + incomeTypeName(t.it) + '</span>' : '') + (t.tr ? '<span class="tag">Trip</span>' : '') + '</span></span>' +
+    '<span class="tx-sub">' + L.dateLabel(t.d) + ' &middot; <span class="chip">' + esc(t.c) + '</span>' + (t.src === 'tap' ? '<span class="tag">Apple Pay</span>' : '') + (t.reimb ? '<span class="tag">Paid back</span>' : '') + (t.fundDone ? '<span class="tag" data-act="goto-pot" data-id="' + esc((t.fund || '').slice(2)) + '">From ' + esc(potName((t.fund || '').slice(2))) + ' &rsaquo;</span>' : '') + (t.card ? '<span class="tag">' + (L.isCredit(S.profile, t.card) ? 'Credit card' + ((S.profile.cardLast4 || {})[t.card] ? ' ....' + S.profile.cardLast4[t.card] : '') : esc(t.card)) + '</span>' : '') + (t.src === 'bill' ? '<span class="tag">Bill</span>' : '') + (t.c === 'Income' && t.it && t.it !== 'base' ? '<span class="tag">' + incomeTypeName(t.it) + '</span>' : '') + (t.tr ? '<span class="tag">Trip</span>' : '') + '</span></span>' +
     '<span class="amt mono' + (t.a < 0 ? ' pos' : '') + '">' + (t.a < 0 ? '+' : '') + money(Math.abs(t.a), true) + (t.oc ? '<span class="tx-sub" style="display:block;text-align:right">' + esc(t.oc) + ' ' + Number(t.oa).toFixed(2) + '</span>' : '') + '</span></button>';
 }
 
@@ -3405,7 +3405,8 @@ function activityHTML() {
     '<label>Category<select id="fcat"><option value="">All</option>' + L.allCatsOf(S.profile).map(function (c) { return '<option' + (c === filt.cat ? ' selected' : '') + '>' + c + '</option>'; }).join('') + '</select></label></div>' +
     '<div class="grid2"><label>Show<select id="fkind"><option value="">All entries</option><option value="trip"' + (filt.kind === 'trip' ? ' selected' : '') + '>Trip entries</option><option value="everyday"' + (filt.kind === 'everyday' ? ' selected' : '') + '>Everyday only</option></select></label>' +
     '<label>Sort by<select id="fsort">' + [['new', 'Latest first'], ['old', 'Oldest first'], ['big', 'Biggest amount'], ['small', 'Smallest amount'], ['az', 'Merchant A to Z']].map(function (x) { return '<option value="' + x[0] + '"' + (actSort === x[0] ? ' selected' : '') + '>' + x[1] + '</option>'; }).join('') + '</select></label></div>' +
-    '<label>Account or card<select id="fcard"><option value="">All accounts and cards</option>' + (function () { const cs = {}; allTx().forEach(function (x) { if (x.card) cs[x.card] = (cs[x.card] || 0) + 1; }); const names = Object.keys(cs).sort(function (a, b) { return cs[b] - cs[a]; }); return names.map(function (n) { return '<option value="' + esc(n) + '"' + (filt.card === n ? ' selected' : '') + '>' + esc(n) + ' (' + cs[n] + ')</option>'; }).join('') + '<option value="__credit"' + (filt.card === '__credit' ? ' selected' : '') + '>Credit card (all)</option><option value="__none"' + (filt.card === '__none' ? ' selected' : '') + '>No account set</option>'; })() + '</select></label>' +
+    '<label>Account or card<select id="fcard"><option value="">All accounts and cards</option>' + (function () { const cs = {}; allTx().forEach(function (x) { if (x.card) cs[x.card] = (cs[x.card] || 0) + 1; }); const names = Object.keys(cs).sort(function (a, b) { return cs[b] - cs[a]; }); return names.map(function (n) { return '<option value="' + esc(n) + '"' + (filt.card === n ? ' selected' : '') + '>' + esc(cardLabel(n)) + ' (' + cs[n] + ')</option>'; }).join('') + '<option value="__credit"' + (filt.card === '__credit' ? ' selected' : '') + '>Credit card (all)</option><option value="__none"' + (filt.card === '__none' ? ' selected' : '') + '>No account set</option>'; })() + '</select></label>' +
+    '<button class="link" data-act="tidy-cards" style="text-align:left">Too many cards? Tidy accounts and cards</button>' +
     '<button class="btn ' + (sel.on ? '' : 'ghost') + '" style="width:100%" data-act="sel-toggle-mode">' + (sel.on ? 'Done selecting' : 'Select entries') + '</button>' +
     '<label class="inline"><input type="checkbox" id="fall"' + (filt.all ? ' checked' : '') + '> Search all months, not just this one</label><div class="muted small mono" id="actsum"></div></div></section>' +
     '<section><div class="card list" id="actList"></div></section>' + selBarHTML() + (sel.on ? '<div style="height:110px"></div>' : '');
@@ -4080,7 +4081,7 @@ function addTapsBulk(text) {
       if ((S.profile.taps || []).indexOf(p.id) !== -1) { dup++; return; }
       const cat = L.categorize(p.merchant, S.profile.rules);
       const f = tripFields(p.amount, p.cur || defaultEntryCur(), p.date, cat !== 'Income');
-      addTx(Object.assign({ id: L.uid(), d: p.date, m: L.cleanMerchant(p.merchant), c: cat, src: 'tap' }, p.card ? { card: p.card } : {}, f));
+      addTx(Object.assign({ id: L.uid(), d: p.date, m: L.cleanMerchant(p.merchant), c: cat, src: 'tap' }, p.card ? { card: mapCard(p.card) } : {}, f));
       S.profile.taps = (S.profile.taps || []).concat([p.id]).slice(-300);
       n++; if (p.date > latest) latest = p.date;
     });
@@ -4270,6 +4271,29 @@ function personalSalarySpend(t) {
 }
 function fundSelect(id, cur, label) {
   return '<label>' + esc(label) + '<select id="' + id + '"><option value="salary"' + (!cur || cur === 'salary' ? ' selected' : '') + '>My salary</option>' + (S.profile.goals || []).map(function (g) { return '<option value="g:' + esc(g.id) + '"' + (cur === 'g:' + g.id ? ' selected' : '') + '>Savings: ' + esc(g.name) + '</option>'; }).join('') + '</select></label>';
+}
+function cardLabel(n) {
+  const l4 = (S.profile.cardLast4 || {})[n];
+  return l4 ? n + ' ....' + l4 : n;
+}
+function mapCard(n) { const m = (S.profile.cardMap || {})[n]; return m || n; }
+function cardStats() {
+  const by = {};
+  allTx().forEach(function (t) { if (!t.card) return; const o = by[t.card] = by[t.card] || { n: 0, a: '9999', b: '0000', ms: {} }; o.n++; if (t.d < o.a) o.a = t.d; if (t.d > o.b) o.b = t.d; o.ms[t.m] = (o.ms[t.m] || 0) + 1; });
+  return Object.keys(by).map(function (k) { by[k].name = k; by[k].top = Object.keys(by[k].ms).sort(function (x, y) { return by[k].ms[y] - by[k].ms[x]; }).slice(0, 3); return by[k]; }).sort(function (a, b) { return b.n - a.n; });
+}
+function tidyCardsSheet() {
+  const st = cardStats(), names = st.map(function (x) { return x.name; });
+  const cr = names.filter(function (n) { return L.isCredit(S.profile, n); })[0] || '';
+  openSheet('<h3>Tidy accounts and cards</h3><div class="stack"><p class="small muted">These are all the names found on your entries. Some came from your old sheet and are not real cards. For each one, choose what it really is. Everything is moved to the account you choose.</p>' +
+    '<label>My credit card ends with<input id="td-l4" inputmode="numeric" maxlength="4" placeholder="7764" value="' + esc((S.profile.cardLast4 || {})[cr] || '') + '"></label>' +
+    st.map(function (x, i) {
+      const odd = /^card \d+$/i.test(x.name);
+      return '<div class="card pad stack" style="gap:6px"><div><b>' + esc(cardLabel(x.name)) + '</b> <span class="muted small">' + x.n + ' entries &middot; ' + L.dateLabel(x.a) + ' to ' + L.dateLabel(x.b) + '</span></div>' +
+        '<div class="small muted">' + esc(x.top.join(', ')) + '</div>' + (odd ? '<div class="small" style="color:var(--warn)">This looks like a card number from your old sheet.</div>' : '') +
+        '<label>This is really<select data-td="' + i + '"><option value="">Keep as it is</option>' + names.filter(function (n) { return n !== x.name; }).map(function (n) { return '<option value="' + esc(n) + '">' + esc(cardLabel(n)) + '</option>'; }).join('') + '<option value="__none">No account (clear it)</option></select></label></div>';
+    }).join('') +
+    '<div class="btns"><button class="btn" data-act="tidy-cards-go">Save</button><button class="btn ghost" data-act="sheet-close">Cancel</button></div></div>');
 }
 function cardNames() {
   const c = {}; allTx().forEach(function (x) { if (x.card) c[x.card] = (c[x.card] || 0) + 1; });
@@ -4831,7 +4855,7 @@ function doAddFromTap(p) {
   mutate(function () {
     const m = L.cleanMerchant(p.merchant);
     f = tripFields(p.amount, p.cur || defaultEntryCur(), p.date, cat !== 'Income');
-    addTx(Object.assign({ id: L.uid(), d: p.date, m: m, c: cat, src: 'tap' }, p.card ? { card: p.card } : {}, f));
+    addTx(Object.assign({ id: L.uid(), d: p.date, m: m, c: cat, src: 'tap' }, p.card ? { card: mapCard(p.card) } : {}, f));
     S.profile.taps = (S.profile.taps || []).concat([p.id]).slice(-100);
     markProfile();
     toast('Logged ' + m + ' ' + (f.oc ? moneyIn(f.oa, f.oc, true) : money(p.amount, true)) + ' as ' + cat);
@@ -5392,6 +5416,23 @@ function onAction(act, el) {
       });
       render(); toast('Per diem is expected again'); break;
     case 'move-left': moveSheet(el.dataset.id); break;
+    case 'tidy-cards': tidyCardsSheet(); break;
+    case 'tidy-cards-go': {
+      const st = cardStats(), moves = {};
+      document.querySelectorAll('[data-td]').forEach(function (sel) { const v = sel.value; if (v) moves[st[Number(sel.dataset.td)].name] = v; });
+      const l4 = String(val('td-l4') || '').replace(/\D/g, '').slice(0, 4);
+      const cr = st.map(function (x) { return x.name; }).filter(function (n) { return L.isCredit(S.profile, n); });
+      let n = 0;
+      mutate(function () {
+        Object.keys(S.months).forEach(function (k) { (S.months[k] || []).forEach(function (t) { if (t.card && moves[t.card]) { if (moves[t.card] === '__none') delete t.card; else t.card = moves[t.card]; n++; markMonth(k); } }); });
+        S.profile.cardMap = S.profile.cardMap || {};
+        Object.keys(moves).forEach(function (o) { if (moves[o] !== '__none') S.profile.cardMap[o] = moves[o]; });
+        S.profile.cardLast4 = S.profile.cardLast4 || {};
+        if (cr[0]) { if (l4.length === 4) S.profile.cardLast4[cr[0]] = l4; else delete S.profile.cardLast4[cr[0]]; }
+        markProfile();
+      });
+      closeSheet(); render(); toast(n ? 'Tidied ' + n + ' entries' : 'Saved'); break;
+    }
     case 'sp-clear': { const lkc = document.getElementById('sp-link'); if (lkc) lkc.checked = false; document.querySelectorAll('[data-sp]').forEach(function (i) { i.value = ''; }); const n = document.getElementById('sp-new-n'); if (n) n.value = ''; const d = document.querySelector('[data-sp]'); if (d) d.dispatchEvent(new Event('input')); break; }
     case 'sp-all': { const lka = document.getElementById('sp-link'); if (lka) lka.checked = false; const tot = SPLIT_TOTAL ? SPLIT_TOTAL() : 0; document.querySelectorAll('[data-sp]').forEach(function (i) { i.value = ''; }); const f = document.getElementById('sp-0'); if (f && tot > 0) f.value = tot; if (f) f.dispatchEvent(new Event('input')); break; }
     case 'sp-suggest': {
