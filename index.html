@@ -21,8 +21,18 @@ body { margin: 0; }
 
 #splash { --b: rgba(255,255,255,.5); --h: #FFFFFF; --c1: #FF7EB6; --c2: #FFB36B; --c3: #FFE680; --c4: #7DF0C0; --c5: #6FCBFF; --c6: #A78BFF; position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center; background: #000; transition: opacity .8s ease, visibility .8s; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif; }
 #splash.light { --b: rgba(16,22,20,.5); --h: #000000; --c1: #E0307F; --c2: #E8761C; --c3: #C9A000; --c4: #12A872; --c5: #1A8FE0; --c6: #6A4DE0; background: #FFFFFF; }
-html[data-season="winter"] #splash { --c1: #C93343; --c2: #E8B54A; --c3: #F3DFA2; --c4: #4FC38A; --c5: #9FD8EE; --c6: #FFFFFF; background: #08130F; }
-html[data-season="winter"] #splash.light { --c1: #B3202F; --c2: #B88A22; --c3: #D8B24C; --c4: #1B6B4B; --c5: #3E7F9E; --c6: #8C2332; background: #EEF3F2; }
+html[data-season="winter"] #splash { background: #08130F; --c1: #C93343; --c2: #E8B54A; --c3: #F3DFA2; --c4: #4FC38A; --c5: #9FD8EE; --c6: #FFFFFF; }
+html[data-season="winter"] #splash.light { background: #EEF3F2; --c1: #B3202F; --c2: #B88A22; --c3: #D8B24C; --c4: #1B6B4B; --c5: #3E7F9E; --c6: #8C2332; }
+html[data-season="newyear"] #splash { background: #070B1F; --c1: #8E9BFF; --c2: #E6C25A; --c3: #F6E4A8; --c4: #7FC4E0; --c5: #C9A13B; --c6: #FFFFFF; }
+html[data-season="newyear"] #splash.light { background: #EFF0F6; --c1: #1F2A6B; --c2: #B88A22; --c3: #D8B24C; --c4: #6B4FC2; --c5: #2C7FA8; --c6: #C9A13B; }
+html[data-season="latewinter"] #splash { background: #0A121A; --c1: #6DB6E8; --c2: #B9C8D6; --c3: #E4EEF6; --c4: #6FD0E0; --c5: #9AA6F0; --c6: #FFFFFF; }
+html[data-season="latewinter"] #splash.light { background: #EDF3F8; --c1: #1F5F8B; --c2: #7F95A8; --c3: #B9C8D6; --c4: #2A8CA8; --c5: #5B6AB8; --c6: #9FB3C6; }
+html[data-season="spring"] #splash { background: #10150F; --c1: #F08CB4; --c2: #7BCB7F; --c3: #D9F0D0; --c4: #F4D5E0; --c5: #7CCFCF; --c6: #FFFFFF; }
+html[data-season="spring"] #splash.light { background: #F6F3EA; --c1: #B8457A; --c2: #E8A5BE; --c3: #F4D5E0; --c4: #2E7D32; --c5: #3A8F8F; --c6: #7BCB7F; }
+html[data-season="summer"] #splash { background: #06141C; --c1: #4FC3F0; --c2: #FFC93C; --c3: #FFE9A0; --c4: #3FD0C9; --c5: #9FE0F8; --c6: #FFFFFF; }
+html[data-season="summer"] #splash.light { background: #EEF6FA; --c1: #0A6FA0; --c2: #F2C230; --c3: #F8E08A; --c4: #0E8C98; --c5: #B26B00; --c6: #4FC3F0; }
+html[data-season="autumn"] #splash { background: #140E09; --c1: #F0A04B; --c2: #E0B84F; --c3: #F6D9A0; --c4: #D58A5C; --c5: #8CC66B; --c6: #FFFFFF; }
+html[data-season="autumn"] #splash.light { background: #F7F1E8; --c1: #A34A12; --c2: #D99A2B; --c3: #EBC879; --c4: #7A4E2D; --c5: #8A6A00; --c6: #3F7A2A; }
 #splash.out { opacity: 0; visibility: hidden; }
 #splash .nm { position: relative; font-size: 38px; font-weight: 600; letter-spacing: -.01em; line-height: 1.1; white-space: nowrap; color: var(--b); opacity: 0; filter: blur(8px); animation: spIn 1.4s .3s cubic-bezier(.2,.7,.2,1) forwards, spSet 1.4s 2.1s ease-in-out forwards; }
 #splash .nm::after { content: attr(data-t); position: absolute; left: 0; top: 0; color: transparent; background: linear-gradient(105deg, transparent 30%, var(--c1) 38%, var(--c2) 43%, var(--c3) 47%, var(--h) 50%, var(--c4) 53%, var(--c5) 58%, var(--c6) 63%, transparent 70%) 100% 0 / 300% 100% no-repeat; -webkit-background-clip: text; background-clip: text; animation: spShine 2.2s .9s cubic-bezier(.45,.05,.3,1) forwards; }
@@ -696,42 +706,47 @@ html.sky #sheet .card, html.sky #sheet .fold { background: var(--surface); }
 .ccpaid .ccb { background: color-mix(in srgb, var(--good, #2f9e6b) 18%, transparent); color: var(--good, #2f9e6b); font-weight: 700; font-size: 10px; padding: 2px 6px; border-radius: 6px; letter-spacing: .06em; }
 .ccpay .link, .ccpaid .link { font-size: 12px; }
 
-/* ===== Winter / Christmas skin (on by default, switch in Settings > Appearance) ===== */
-:root[data-season="winter"] {
-  --bg: #EEF3F2; --surface: #FFFFFF; --surface-2: #E6EEEC; --muted: #5B6B67; --line: rgba(20,60,50,.18);
-  --accent: #1B6B4B; --tint: rgba(27,107,75,.12); --fixed: #8C2332; --var: #3E7F9E;
-  --good: #1B7A4B; --warn: #A8741A; --bad: #B3202F;
-  --hero-fill: #1B6B4B; --hero-bg: #FFFFFF;
-  --glass: rgba(238,243,242,.8);
-}
-:root[data-season="winter"][data-theme="dark"] {
-  --bg: #08130F; --surface: #112119; --surface-2: #1A2E24; --muted: #93A89F; --line: rgba(150,200,175,.22);
-  --accent: #4FC38A; --tint: rgba(79,195,138,.2); --fixed: #E0707B; --var: #7FC4E0;
-  --good: #4FC38A; --warn: #E8B54A; --bad: #FF7A85;
-  --hero-bg: #112119; --hero-fill: #4FC38A; --hero-mut: #93A89F;
-  --glass: rgba(8,19,15,.8);
-}
-@media (prefers-color-scheme: dark) {
-  :root[data-season="winter"]:not([data-theme="light"]) {
-    --bg: #08130F; --surface: #112119; --surface-2: #1A2E24; --muted: #93A89F; --line: rgba(150,200,175,.22);
-    --accent: #4FC38A; --tint: rgba(79,195,138,.2); --fixed: #E0707B; --var: #7FC4E0;
-    --good: #4FC38A; --warn: #E8B54A; --bad: #FF7A85;
-    --hero-bg: #112119; --hero-fill: #4FC38A; --hero-mut: #93A89F;
-    --glass: rgba(8,19,15,.8);
-  }
-}
-/* gold + red ribbon under the top bar, and a gold hairline on the main hero */
-:root[data-season="winter"] body::before { box-shadow: inset 0 -2px 0 #C9A13B; }
-:root[data-season="winter"] .btn:not(.ghost) { background: #B3202F; color: #fff; }
-:root[data-season="winter"][data-theme="dark"] .btn:not(.ghost) { background: #C93343; }
-@media (prefers-color-scheme: dark) { :root[data-season="winter"]:not([data-theme="light"]) .btn:not(.ghost) { background: #C93343; } }
-/* quiet falling snow, behind content, never blocks taps */
+/* ===== Seasonal themes (generated by gen_themes.py). Auto by date, or pick one in Settings. ===== */
+:root:root:root[data-season="winter"]{--bg:#EEF3F2;--surface:#FFFFFF;--surface-2:#E6EEEC;--muted:#5B6B67;--line:rgba(20,60,50,.18);--accent:#1B6B4B;--accent-ink:#FFFFFF;--tint:rgba(27,107,75,.12);--fixed:#8C2332;--var:#3E7F9E;--good:#1B7A4B;--warn:#8F5E10;--bad:#B3202F;--hero-fill:#1B6B4B;--hero-mut:#5B6B67;--btn-bg:#B3202F;--btn-ink:#FFFFFF;--edge:#C9A13B;--acc-rgb:27 107 75;--sheet:#FFFFFF;--toast:rgba(255,255,255,0.97);--glass:rgba(238,243,242,0.82);--aura1:rgba(27,107,75,0.32);--aura2:rgba(140,35,50,0.1);--g1:#1B6B4B;--g2:#C9A13B;}
+:root:root:root[data-season="winter"][data-theme="dark"]{--bg:#08130F;--surface:#112119;--surface-2:#1A2E24;--muted:#93A89F;--line:rgba(150,200,175,.22);--accent:#4FC38A;--accent-ink:#0B0B0B;--tint:rgba(79,195,138,.2);--fixed:#E0707B;--var:#7FC4E0;--good:#4FC38A;--warn:#E8B54A;--bad:#FF7A85;--hero-fill:#4FC38A;--hero-mut:#93A89F;--btn-bg:#C93343;--btn-ink:#FFFFFF;--edge:#C9A13B;--acc-rgb:79 195 138;--sheet:#112119;--toast:rgba(17,33,25,0.97);--glass:rgba(8,19,15,0.82);--aura1:rgba(79,195,138,0.14);--aura2:rgba(224,112,123,0.1);--g1:#4FC38A;--g2:#C9A13B;color-scheme:dark;}
+@media (prefers-color-scheme: dark){:root:root:root[data-season="winter"]:not([data-theme="light"]){--bg:#08130F;--surface:#112119;--surface-2:#1A2E24;--muted:#93A89F;--line:rgba(150,200,175,.22);--accent:#4FC38A;--accent-ink:#0B0B0B;--tint:rgba(79,195,138,.2);--fixed:#E0707B;--var:#7FC4E0;--good:#4FC38A;--warn:#E8B54A;--bad:#FF7A85;--hero-fill:#4FC38A;--hero-mut:#93A89F;--btn-bg:#C93343;--btn-ink:#FFFFFF;--edge:#C9A13B;--acc-rgb:79 195 138;--sheet:#112119;--toast:rgba(17,33,25,0.97);--glass:rgba(8,19,15,0.82);--aura1:rgba(79,195,138,0.14);--aura2:rgba(224,112,123,0.1);--g1:#4FC38A;--g2:#C9A13B;color-scheme:dark;}}
+:root:root:root[data-season="newyear"]{--bg:#EFF0F6;--surface:#FFFFFF;--surface-2:#E4E6F0;--muted:#585D77;--line:rgba(30,35,80,.18);--accent:#1F2A6B;--accent-ink:#FFFFFF;--tint:rgba(31,42,107,.12);--fixed:#6B4FC2;--var:#2C7FA8;--good:#1B7A4B;--warn:#8A6200;--bad:#B3202F;--hero-fill:#1F2A6B;--hero-mut:#585D77;--btn-bg:#1F2A6B;--btn-ink:#FFFFFF;--edge:#C9A13B;--acc-rgb:31 42 107;--sheet:#FFFFFF;--toast:rgba(255,255,255,0.97);--glass:rgba(239,240,246,0.82);--aura1:rgba(31,42,107,0.32);--aura2:rgba(107,79,194,0.1);--g1:#1F2A6B;--g2:#C9A13B;}
+:root:root:root[data-season="newyear"][data-theme="dark"]{--bg:#070B1F;--surface:#111836;--surface-2:#1B2347;--muted:#9AA3C8;--line:rgba(150,165,230,.22);--accent:#E6C25A;--accent-ink:#0B0B0B;--tint:rgba(230,194,90,.2);--fixed:#8E9BFF;--var:#7FC4E0;--good:#4FC38A;--warn:#E8B54A;--bad:#FF7A85;--hero-fill:#E6C25A;--hero-mut:#9AA3C8;--btn-bg:#E6C25A;--btn-ink:#1B1600;--edge:#E6C25A;--acc-rgb:230 194 90;--sheet:#111836;--toast:rgba(17,24,54,0.97);--glass:rgba(7,11,31,0.82);--aura1:rgba(230,194,90,0.14);--aura2:rgba(142,155,255,0.1);--g1:#E6C25A;--g2:#E6C25A;color-scheme:dark;}
+@media (prefers-color-scheme: dark){:root:root:root[data-season="newyear"]:not([data-theme="light"]){--bg:#070B1F;--surface:#111836;--surface-2:#1B2347;--muted:#9AA3C8;--line:rgba(150,165,230,.22);--accent:#E6C25A;--accent-ink:#0B0B0B;--tint:rgba(230,194,90,.2);--fixed:#8E9BFF;--var:#7FC4E0;--good:#4FC38A;--warn:#E8B54A;--bad:#FF7A85;--hero-fill:#E6C25A;--hero-mut:#9AA3C8;--btn-bg:#E6C25A;--btn-ink:#1B1600;--edge:#E6C25A;--acc-rgb:230 194 90;--sheet:#111836;--toast:rgba(17,24,54,0.97);--glass:rgba(7,11,31,0.82);--aura1:rgba(230,194,90,0.14);--aura2:rgba(142,155,255,0.1);--g1:#E6C25A;--g2:#E6C25A;color-scheme:dark;}}
+:root:root:root[data-season="latewinter"]{--bg:#EDF3F8;--surface:#FFFFFF;--surface-2:#E1EAF2;--muted:#566676;--line:rgba(30,70,110,.18);--accent:#1F5F8B;--accent-ink:#FFFFFF;--tint:rgba(31,95,139,.12);--fixed:#5B6AB8;--var:#2A8CA8;--good:#1B7A4B;--warn:#8F5E10;--bad:#B3202F;--hero-fill:#1F5F8B;--hero-mut:#566676;--btn-bg:#1F5F8B;--btn-ink:#FFFFFF;--edge:#9FB3C6;--acc-rgb:31 95 139;--sheet:#FFFFFF;--toast:rgba(255,255,255,0.97);--glass:rgba(237,243,248,0.82);--aura1:rgba(31,95,139,0.32);--aura2:rgba(91,106,184,0.1);--g1:#1F5F8B;--g2:#9FB3C6;}
+:root:root:root[data-season="latewinter"][data-theme="dark"]{--bg:#0A121A;--surface:#121E2A;--surface-2:#1B2B3A;--muted:#92A6B8;--line:rgba(150,190,225,.22);--accent:#6DB6E8;--accent-ink:#0B0B0B;--tint:rgba(109,182,232,.2);--fixed:#9AA6F0;--var:#6FD0E0;--good:#4FC38A;--warn:#E8B54A;--bad:#FF7A85;--hero-fill:#6DB6E8;--hero-mut:#92A6B8;--btn-bg:#2A75AB;--btn-ink:#FFFFFF;--edge:#9FB3C6;--acc-rgb:109 182 232;--sheet:#121E2A;--toast:rgba(18,30,42,0.97);--glass:rgba(10,18,26,0.82);--aura1:rgba(109,182,232,0.14);--aura2:rgba(154,166,240,0.1);--g1:#6DB6E8;--g2:#9FB3C6;color-scheme:dark;}
+@media (prefers-color-scheme: dark){:root:root:root[data-season="latewinter"]:not([data-theme="light"]){--bg:#0A121A;--surface:#121E2A;--surface-2:#1B2B3A;--muted:#92A6B8;--line:rgba(150,190,225,.22);--accent:#6DB6E8;--accent-ink:#0B0B0B;--tint:rgba(109,182,232,.2);--fixed:#9AA6F0;--var:#6FD0E0;--good:#4FC38A;--warn:#E8B54A;--bad:#FF7A85;--hero-fill:#6DB6E8;--hero-mut:#92A6B8;--btn-bg:#2A75AB;--btn-ink:#FFFFFF;--edge:#9FB3C6;--acc-rgb:109 182 232;--sheet:#121E2A;--toast:rgba(18,30,42,0.97);--glass:rgba(10,18,26,0.82);--aura1:rgba(109,182,232,0.14);--aura2:rgba(154,166,240,0.1);--g1:#6DB6E8;--g2:#9FB3C6;color-scheme:dark;}}
+:root:root:root[data-season="spring"]{--bg:#F6F3EA;--surface:#FFFFFD;--surface-2:#EEEADB;--muted:#66665A;--line:rgba(80,90,40,.18);--accent:#2E7D32;--accent-ink:#FFFFFF;--tint:rgba(46,125,50,.12);--fixed:#B8457A;--var:#3A8F8F;--good:#2E7D32;--warn:#8F5E10;--bad:#B3202F;--hero-fill:#2E7D32;--hero-mut:#66665A;--btn-bg:#B8457A;--btn-ink:#FFFFFF;--edge:#E8A5BE;--acc-rgb:46 125 50;--sheet:#FFFFFD;--toast:rgba(255,255,253,0.97);--glass:rgba(246,243,234,0.82);--aura1:rgba(46,125,50,0.32);--aura2:rgba(184,69,122,0.1);--g1:#2E7D32;--g2:#E8A5BE;}
+:root:root:root[data-season="spring"][data-theme="dark"]{--bg:#10150F;--surface:#1A2218;--surface-2:#243022;--muted:#A2AE98;--line:rgba(170,210,150,.22);--accent:#7BCB7F;--accent-ink:#0B0B0B;--tint:rgba(123,203,127,.2);--fixed:#F08CB4;--var:#7CCFCF;--good:#6FD07A;--warn:#E8B54A;--bad:#FF7A85;--hero-fill:#7BCB7F;--hero-mut:#A2AE98;--btn-bg:#BC3F78;--btn-ink:#FFFFFF;--edge:#F08CB4;--acc-rgb:123 203 127;--sheet:#1A2218;--toast:rgba(26,34,24,0.97);--glass:rgba(16,21,15,0.82);--aura1:rgba(123,203,127,0.14);--aura2:rgba(240,140,180,0.1);--g1:#7BCB7F;--g2:#F08CB4;color-scheme:dark;}
+@media (prefers-color-scheme: dark){:root:root:root[data-season="spring"]:not([data-theme="light"]){--bg:#10150F;--surface:#1A2218;--surface-2:#243022;--muted:#A2AE98;--line:rgba(170,210,150,.22);--accent:#7BCB7F;--accent-ink:#0B0B0B;--tint:rgba(123,203,127,.2);--fixed:#F08CB4;--var:#7CCFCF;--good:#6FD07A;--warn:#E8B54A;--bad:#FF7A85;--hero-fill:#7BCB7F;--hero-mut:#A2AE98;--btn-bg:#BC3F78;--btn-ink:#FFFFFF;--edge:#F08CB4;--acc-rgb:123 203 127;--sheet:#1A2218;--toast:rgba(26,34,24,0.97);--glass:rgba(16,21,15,0.82);--aura1:rgba(123,203,127,0.14);--aura2:rgba(240,140,180,0.1);--g1:#7BCB7F;--g2:#F08CB4;color-scheme:dark;}}
+:root:root:root[data-season="summer"]{--bg:#EEF6FA;--surface:#FFFFFF;--surface-2:#DFEEF5;--muted:#53687A;--line:rgba(0,90,130,.18);--accent:#0A6FA0;--accent-ink:#FFFFFF;--tint:rgba(10,111,160,.12);--fixed:#B26B00;--var:#0E8C98;--good:#1B7A4B;--warn:#8F5E10;--bad:#B3202F;--hero-fill:#0A6FA0;--hero-mut:#53687A;--btn-bg:#0A6FA0;--btn-ink:#FFFFFF;--edge:#F2C230;--acc-rgb:10 111 160;--sheet:#FFFFFF;--toast:rgba(255,255,255,0.97);--glass:rgba(238,246,250,0.82);--aura1:rgba(10,111,160,0.32);--aura2:rgba(178,107,0,0.1);--g1:#0A6FA0;--g2:#F2C230;}
+:root:root:root[data-season="summer"][data-theme="dark"]{--bg:#06141C;--surface:#0E202B;--surface-2:#162F3E;--muted:#8FAABB;--line:rgba(120,200,235,.22);--accent:#4FC3F0;--accent-ink:#0B0B0B;--tint:rgba(79,195,240,.2);--fixed:#FFC93C;--var:#3FD0C9;--good:#4FC38A;--warn:#E8B54A;--bad:#FF7A85;--hero-fill:#4FC3F0;--hero-mut:#8FAABB;--btn-bg:#0A7DB5;--btn-ink:#FFFFFF;--edge:#FFC93C;--acc-rgb:79 195 240;--sheet:#0E202B;--toast:rgba(14,32,43,0.97);--glass:rgba(6,20,28,0.82);--aura1:rgba(79,195,240,0.14);--aura2:rgba(255,201,60,0.1);--g1:#4FC3F0;--g2:#FFC93C;color-scheme:dark;}
+@media (prefers-color-scheme: dark){:root:root:root[data-season="summer"]:not([data-theme="light"]){--bg:#06141C;--surface:#0E202B;--surface-2:#162F3E;--muted:#8FAABB;--line:rgba(120,200,235,.22);--accent:#4FC3F0;--accent-ink:#0B0B0B;--tint:rgba(79,195,240,.2);--fixed:#FFC93C;--var:#3FD0C9;--good:#4FC38A;--warn:#E8B54A;--bad:#FF7A85;--hero-fill:#4FC3F0;--hero-mut:#8FAABB;--btn-bg:#0A7DB5;--btn-ink:#FFFFFF;--edge:#FFC93C;--acc-rgb:79 195 240;--sheet:#0E202B;--toast:rgba(14,32,43,0.97);--glass:rgba(6,20,28,0.82);--aura1:rgba(79,195,240,0.14);--aura2:rgba(255,201,60,0.1);--g1:#4FC3F0;--g2:#FFC93C;color-scheme:dark;}}
+:root:root:root[data-season="autumn"]{--bg:#F7F1E8;--surface:#FFFDF9;--surface-2:#EDE3D3;--muted:#6B5E50;--line:rgba(110,70,30,.2);--accent:#A34A12;--accent-ink:#FFFFFF;--tint:rgba(163,74,18,.12);--fixed:#7A4E2D;--var:#8A6A00;--good:#3F7A2A;--warn:#8F5E10;--bad:#B3202F;--hero-fill:#A34A12;--hero-mut:#6B5E50;--btn-bg:#A34A12;--btn-ink:#FFFFFF;--edge:#D99A2B;--acc-rgb:163 74 18;--sheet:#FFFDF9;--toast:rgba(255,253,249,0.97);--glass:rgba(247,241,232,0.82);--aura1:rgba(163,74,18,0.32);--aura2:rgba(122,78,45,0.1);--g1:#A34A12;--g2:#D99A2B;}
+:root:root:root[data-season="autumn"][data-theme="dark"]{--bg:#140E09;--surface:#20160F;--surface-2:#2D2016;--muted:#B0A090;--line:rgba(220,170,110,.22);--accent:#F0A04B;--accent-ink:#0B0B0B;--tint:rgba(240,160,75,.2);--fixed:#D58A5C;--var:#E0B84F;--good:#8CC66B;--warn:#F0B340;--bad:#FF7A85;--hero-fill:#F0A04B;--hero-mut:#B0A090;--btn-bg:#B5541A;--btn-ink:#FFFFFF;--edge:#F0A04B;--acc-rgb:240 160 75;--sheet:#20160F;--toast:rgba(32,22,15,0.97);--glass:rgba(20,14,9,0.82);--aura1:rgba(240,160,75,0.14);--aura2:rgba(213,138,92,0.1);--g1:#F0A04B;--g2:#F0A04B;color-scheme:dark;}
+@media (prefers-color-scheme: dark){:root:root:root[data-season="autumn"]:not([data-theme="light"]){--bg:#140E09;--surface:#20160F;--surface-2:#2D2016;--muted:#B0A090;--line:rgba(220,170,110,.22);--accent:#F0A04B;--accent-ink:#0B0B0B;--tint:rgba(240,160,75,.2);--fixed:#D58A5C;--var:#E0B84F;--good:#8CC66B;--warn:#F0B340;--bad:#FF7A85;--hero-fill:#F0A04B;--hero-mut:#B0A090;--btn-bg:#B5541A;--btn-ink:#FFFFFF;--edge:#F0A04B;--acc-rgb:240 160 75;--sheet:#20160F;--toast:rgba(32,22,15,0.97);--glass:rgba(20,14,9,0.82);--aura1:rgba(240,160,75,0.14);--aura2:rgba(213,138,92,0.1);--g1:#F0A04B;--g2:#F0A04B;color-scheme:dark;}}
+:root[data-season] body::before { box-shadow: inset 0 -2px 0 var(--edge); }
 #snow { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
 #snow i { position: absolute; top: -10px; width: var(--s); height: var(--s); border-radius: 50%; background: rgba(120,160,175,.55); left: var(--x); opacity: var(--o); animation: snowFall var(--d) linear var(--l) infinite; }
 :root[data-theme="dark"] #snow i { background: rgba(255,255,255,.8); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #snow i { background: rgba(255,255,255,.8); } }
 @keyframes snowFall { 0% { transform: translate3d(0,-10px,0); } 50% { transform: translate3d(var(--w),55vh,0); } 100% { transform: translate3d(0,105vh,0); } }
+#snow.spark i { top: var(--y); background: #C9A13B; box-shadow: 0 0 6px 1px rgba(201,161,59,.7); animation: twinkle var(--d) ease-in-out var(--l) infinite; }
+:root[data-theme="dark"] #snow.spark i { background: #F6E4A8; box-shadow: 0 0 8px 2px rgba(246,228,168,.7); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #snow.spark i { background: #F6E4A8; box-shadow: 0 0 8px 2px rgba(246,228,168,.7); } }
+@keyframes twinkle { 0%,100% { opacity: 0; transform: scale(.4); } 50% { opacity: var(--o); transform: scale(1.1); } }
 @media (prefers-reduced-motion: reduce) { #snow { display: none; } }
+/* theme picker */
+.thlist { display: flex; flex-direction: column; gap: 8px; }
+.thopt { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 10px 12px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; }
+.thopt.on { border-color: var(--accent); background: var(--tint); }
+.thopt .sw { display: flex; flex: none; }
+.thopt .sw i { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--surface); margin-left: -7px; }
+.thopt .sw i:first-child { margin-left: 0; }
+.thopt .tn { flex: 1; font-weight: 600; }
+.thopt .td { display: block; font-weight: 400; font-size: 12px; color: var(--muted); }
+.thopt .tk { color: var(--accent); font-weight: 700; }
+
 
 .pill.wrapit { white-space: normal; border-radius: 16px; max-width: 100%; line-height: 1.3; padding: 6px 12px; align-items: flex-start; }
 .pill.wrapit::before { margin-top: 5px; flex: none; }
@@ -740,7 +755,7 @@ html.sky #sheet .card, html.sky #sheet .fold { background: var(--surface); }
 </head>
 <body>
 <div id="splash" role="status" aria-label="Loading Pocket Ledger"><div class="nm" data-t="Pocket Ledger">Pocket Ledger</div></div>
-<script>(function(){try{var s=document.getElementById('splash'),t=localStorage.getItem('pl-theme')||'auto',h=new Date().getHours(),l=t==='light'||(t==='sky'&&h>=7&&h<19)||(t==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches);if(l)s.className='light';if(localStorage.getItem('pl-season')!=='off')document.documentElement.setAttribute('data-season','winter');window.__SPLASH0__=Date.now();setTimeout(function(){var e=document.getElementById('splash');if(e)e.parentNode.removeChild(e)},9000)}catch(e){}})();</script>
+<script>(function(){try{var s=document.getElementById('splash'),t=localStorage.getItem('pl-theme')||'auto',h=new Date().getHours(),l=t==='light'||(t==='sky'&&h>=7&&h<19)||(t==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches);if(l)s.className='light';var p=localStorage.getItem('pl-theme-pick')||(localStorage.getItem('pl-season')==='off'?'classic':'auto'),d=new Date(),k=(d.getMonth()+1)*100+d.getDate(),a=k>=1201&&k<=1225?'winter':(k>=1226||k<=106)?'newyear':k<=319?'latewinter':k<=620?'spring':k<=922?'summer':'autumn',id=p==='auto'?a:p;if(id!=='classic')document.documentElement.setAttribute('data-season',id);window.__SPLASH0__=Date.now();setTimeout(function(){var e=document.getElementById('splash');if(e)e.parentNode.removeChild(e)},9000)}catch(e){}})();</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="gFix" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--fixed)"/><stop offset="1" style="stop-color:var(--fixed);stop-opacity:.6"/></linearGradient><linearGradient id="gVar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--var)"/><stop offset="1" style="stop-color:var(--var);stop-opacity:.6"/></linearGradient><linearGradient id="gArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--accent);stop-opacity:.38"/><stop offset="1" style="stop-color:var(--accent);stop-opacity:0"/></linearGradient></defs></svg>
 <header class="top"><div class="wrap topin">
   <div class="brand"><img class="logo" alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDI0IDEwMjQiPgo8ZGVmcz4KPGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzEyMzcyQSIvPjxzdG9wIG9mZnNldD0iLjU1IiBzdG9wLWNvbG9yPSIjMDgxNDBFIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDUwQTA4Ii8+PC9saW5lYXJHcmFkaWVudD4KPHJhZGlhbEdyYWRpZW50IGlkPSJnbCIgY3g9Ii44MiIgY3k9Ii4xNCIgcj0iLjciPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzlGRTg3MCIgc3RvcC1vcGFjaXR5PSIuNTUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM5RkU4NzAiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0ibG4iIHgxPSIwIiB5MT0iMSIgeDI9IjEiIHkyPSIwIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMyQkQyOUEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNCOEY1OEEiLz48L2xpbmVhckdyYWRpZW50Pgo8bGluZWFyR3JhZGllbnQgaWQ9ImFyIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjOUZFODcwIiBzdG9wLW9wYWNpdHk9Ii41Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjOUZFODcwIiBzdG9wLW9wYWNpdHk9IjAiLz48L2xpbmVhckdyYWRpZW50Pgo8bGluZWFyR3JhZGllbnQgaWQ9ImNkIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZmIiBzdG9wLW9wYWNpdHk9Ii4xMiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIuMDMiLz48L2xpbmVhckdyYWRpZW50Pgo8ZmlsdGVyIGlkPSJndyIgeD0iLTUwJSIgeT0iLTUwJSIgd2lkdGg9IjIwMCUiIGhlaWdodD0iMjAwJSI+PGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iMTgiLz48L2ZpbHRlcj4KPC9kZWZzPgo8cmVjdCB3aWR0aD0iMTAyNCIgaGVpZ2h0PSIxMDI0IiBmaWxsPSJ1cmwoI2JnKSIvPgo8cmVjdCB3aWR0aD0iMTAyNCIgaGVpZ2h0PSIxMDI0IiBmaWxsPSJ1cmwoI2dsKSIvPgo8cmVjdCB4PSIxNzYiIHk9IjI3NiIgd2lkdGg9IjY3MiIgaGVpZ2h0PSI0NzIiIHJ4PSIxMDQiIGZpbGw9InVybCgjY2QpIiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIuMTYiIHN0cm9rZS13aWR0aD0iMyIvPgo8cGF0aCBkPSJNMjU2IDY0MCBDMzUwIDY0MCAzNjYgNTQwIDQ1NiA1NTYgQzU0OCA1NzQgNTY2IDY2MCA2NTAgNTQwIEM3MDYgNDYwIDc0MCA0MzYgNzkwIDM5MiBMNzkwIDY5NiBMMjU2IDY5NiBaIiBmaWxsPSJ1cmwoI2FyKSIvPgo8cGF0aCBkPSJNMjU2IDY0MCBDMzUwIDY0MCAzNjYgNTQwIDQ1NiA1NTYgQzU0OCA1NzQgNTY2IDY2MCA2NTAgNTQwIEM3MDYgNDYwIDc0MCA0MzYgNzkwIDM5MiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOUZFODcwIiBzdHJva2Utb3BhY2l0eT0iLjU1IiBzdHJva2Utd2lkdGg9IjQ0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbHRlcj0idXJsKCNndykiLz4KPHBhdGggZD0iTTI1NiA2NDAgQzM1MCA2NDAgMzY2IDU0MCA0NTYgNTU2IEM1NDggNTc0IDU2NiA2NjAgNjUwIDU0MCBDNzA2IDQ2MCA3NDAgNDM2IDc5MCAzOTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNsbikiIHN0cm9rZS13aWR0aD0iMzQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8Y2lyY2xlIGN4PSI3OTAiIGN5PSIzOTIiIHI9IjU4IiBmaWxsPSIjOUZFODcwIiBmaWxsLW9wYWNpdHk9Ii4yNSIvPgo8Y2lyY2xlIGN4PSI3OTAiIGN5PSIzOTIiIHI9IjMwIiBmaWxsPSIjRTZGRkQwIiBzdHJva2U9IiM5RkU4NzAiIHN0cm9rZS13aWR0aD0iMTAiLz4KPC9zdmc+Cg=="><span class="bt">Pocket Ledger<small id="savenote"></small></span></div>
@@ -750,7 +765,7 @@ html.sky #sheet .card, html.sky #sheet .fold { background: var(--surface); }
 <nav class="tabs" aria-label="Sections"><div class="in" id="tabs"></div></nav>
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="sheet" hidden></div>
-<script>window.__OFFLINE__ = true; window.__BUILD__ = '03 Dec 10:06'; window.__BUILDMS__ = 1796321167829; window.__BID__ = '2026-12-03 10:06:07'; window.__VER__ = 168; window.__NOTES__ = [{"v": 168, "date": "2026-12-03", "title": "Cards used this period", "notes": ["The Account or card filter now lists only the cards and accounts used in the period you are viewing.", "ABN AMRO Betaalpas always means the ABN AMRO bank account. Different spellings are merged automatically.", "Number-only cards now read Card ending 1893."]}, {"v": 167, "date": "2026-12-03", "title": "Tidy accounts and cards", "notes": ["New: Tidy accounts and cards, under the Spending filters.", "It lists every card name found, with entry counts and examples, and lets you merge each into a real account.", "You can enter your real credit card's last 4 digits, and the app shows it.", "Merged names are remembered for new entries."]}, {"v": 166, "date": "2026-12-03", "title": "Filter by account or card", "notes": ["Spending has a new filter: Account or card, with how many entries each has.", "Also: Credit card (all) and No account set.", "The search box now also finds card names."]}];</script>
+<script>window.__OFFLINE__ = true; window.__BUILD__ = '04 Dec 02:44'; window.__BUILDMS__ = 1796381063246; window.__BID__ = '2026-12-04 02:44:23'; window.__VER__ = 169; window.__NOTES__ = [{"v": 169, "date": "2026-12-04", "title": "Seasonal themes", "notes": ["Six seasonal themes: Winter, New Year, Late winter, Spring, Summer and Autumn, each in light and dark.", "Auto follows the date. Pick any theme, or Classic, in Settings under Appearance.", "The opening screen, charts, buttons and the tab bar follow the theme.", "Snow on Winter, slow sparkles on New Year; none with Reduce Motion."]}, {"v": 168, "date": "2026-12-03", "title": "Cards used this period", "notes": ["The Account or card filter now lists only the cards and accounts used in the period you are viewing.", "ABN AMRO Betaalpas always means the ABN AMRO bank account. Different spellings are merged automatically.", "Number-only cards now read Card ending 1893."]}, {"v": 167, "date": "2026-12-03", "title": "Tidy accounts and cards", "notes": ["New: Tidy accounts and cards, under the Spending filters.", "It lists every card name found, with entry counts and examples, and lets you merge each into a real account.", "You can enter your real credit card's last 4 digits, and the app shows it.", "Merged names are remembered for new entries."]}];</script>
 <script>
 /* Pocket Ledger logic: pure functions, no DOM. */
 (function (root) {
@@ -2179,23 +2194,56 @@ function applyTheme() {
   }
 }
 
-function seasonOn() { try { return localStorage.getItem('pl-season') !== 'off'; } catch (e) { return true; } }
+/*THEMES-BEGIN*/
+const THEMES = [{"id": "winter", "name": "Winter", "dates": "1 Dec to 25 Dec", "fx": "snow", "sw": ["#1B6B4B", "#B3202F", "#C9A13B"], "bgL": "#EEF3F2", "bgD": "#08130F"}, {"id": "newyear", "name": "New Year", "dates": "26 Dec to 6 Jan", "fx": "spark", "sw": ["#1F2A6B", "#C9A13B", "#C9A13B"], "bgL": "#EFF0F6", "bgD": "#070B1F"}, {"id": "latewinter", "name": "Late winter", "dates": "7 Jan to 19 Mar", "fx": "", "sw": ["#1F5F8B", "#9FB3C6", "#9FB3C6"], "bgL": "#EDF3F8", "bgD": "#0A121A"}, {"id": "spring", "name": "Spring", "dates": "20 Mar to 20 Jun", "fx": "", "sw": ["#2E7D32", "#B8457A", "#E8A5BE"], "bgL": "#F6F3EA", "bgD": "#10150F"}, {"id": "summer", "name": "Summer", "dates": "21 Jun to 22 Sep", "fx": "", "sw": ["#0A6FA0", "#F2C230", "#F2C230"], "bgL": "#EEF6FA", "bgD": "#06141C"}, {"id": "autumn", "name": "Autumn", "dates": "23 Sep to 30 Nov", "fx": "", "sw": ["#A34A12", "#D99A2B", "#D99A2B"], "bgL": "#F7F1E8", "bgD": "#140E09"}];
+function themeAutoId(d) {
+  const m = d.getMonth() + 1, day = d.getDate(), k = m * 100 + day;
+  if (k >= 1201 && k <= 1225) return 'winter';
+  if (k >= 1226 || k <= 106) return 'newyear';
+  if (k <= 319) return 'latewinter';
+  if (k <= 620) return 'spring';
+  if (k <= 922) return 'summer';
+  return 'autumn';
+}
+function themePick() {
+  try {
+    const v = localStorage.getItem('pl-theme-pick');
+    if (v) return v;
+    if (localStorage.getItem('pl-season') === 'off') return 'classic';
+  } catch (e) { /* ignore */ }
+  return 'auto';
+}
+function themeId() { const p = themePick(); return p === 'auto' ? themeAutoId(new Date()) : p; }
+function themeInfo(id) { return THEMES.filter(function (t) { return t.id === id; })[0] || null; }
+function seasonOn() { return themeId() !== 'classic'; }
 function applySeason() {
-  const on = seasonOn(), r = document.documentElement;
-  if (on) r.setAttribute('data-season', 'winter'); else r.removeAttribute('data-season');
+  const id = themeId(), th = themeInfo(id), r = document.documentElement;
+  if (th) r.setAttribute('data-season', id); else r.removeAttribute('data-season');
+  const kind = th ? th.fx : '';
   let sn = document.getElementById('snow');
-  if (on && !sn) {
-    sn = document.createElement('div'); sn.id = 'snow'; sn.setAttribute('aria-hidden', 'true');
+  if (sn && (!kind || sn.dataset.kind !== kind)) { sn.parentNode.removeChild(sn); sn = null; }
+  if (kind && !sn) {
+    sn = document.createElement('div'); sn.id = 'snow'; sn.dataset.kind = kind; sn.setAttribute('aria-hidden', 'true');
+    if (kind === 'spark') sn.className = 'spark';
     let h = '';
-    for (let i = 0; i < 26; i++) {
-      const sz = 2 + (i * 7) % 4, x = (i * 37) % 100, w = ((i % 2) ? 1 : -1) * (14 + (i * 5) % 26), d = 11 + (i * 3) % 10, l = -((i * 13) % 20);
-      h += '<i style="--s:' + sz + 'px;--x:' + x + '%;--w:' + w + 'px;--d:' + d + 's;--l:' + l + 's;--o:' + (0.35 + (i % 5) * 0.12).toFixed(2) + '"></i>';
+    for (let i = 0; i < (kind === 'spark' ? 22 : 26); i++) {
+      const sz = kind === 'spark' ? 2 + (i * 5) % 3 : 2 + (i * 7) % 4, x = (i * 37) % 100, y = (i * 53 + 11) % 92, w = ((i % 2) ? 1 : -1) * (14 + (i * 5) % 26), d = kind === 'spark' ? 3 + (i * 3) % 5 : 11 + (i * 3) % 10, l = -((i * 13) % 20);
+      h += '<i style="--s:' + sz + 'px;--x:' + x + '%;--y:' + y + '%;--w:' + w + 'px;--d:' + d + 's;--l:' + l + 's;--o:' + (0.35 + (i % 5) * 0.12).toFixed(2) + '"></i>';
     }
     sn.innerHTML = h; document.body.insertBefore(sn, document.body.firstChild);
-  } else if (!on && sn) sn.parentNode.removeChild(sn);
+  }
   const tcs = document.querySelectorAll('meta[name="theme-color"]');
-  if (on) for (let i = 0; i < tcs.length; i++) tcs[i].setAttribute('content', tcs[i].getAttribute('media') === '(prefers-color-scheme: dark)' ? '#08130F' : '#EEF3F2');
+  if (th) for (let i = 0; i < tcs.length; i++) tcs[i].setAttribute('content', tcs[i].getAttribute('media') === '(prefers-color-scheme: dark)' ? th.bgD : th.bgL);
 }
+function themePickerHTML() {
+  const pick = themePick(), cur = themeInfo(themeAutoId(new Date()));
+  const row = function (id, name, sub, sw) {
+    return '<button class="thopt' + (pick === id ? ' on' : '') + '" data-act="theme-pick" data-id="' + id + '" aria-pressed="' + (pick === id) + '"><span class="sw">' + sw.map(function (c) { return '<i style="background:' + c + '"></i>'; }).join('') + '</span><span class="tn">' + name + '<span class="td">' + sub + '</span></span>' + (pick === id ? '<span class="tk">&#10003;</span>' : '') + '</button>';
+  };
+  return '<div class="thlist" style="margin-top:12px"><b>Theme</b>' + row('auto', 'Auto', 'Follows the date. Today: ' + cur.name, cur.sw) +
+    THEMES.map(function (t) { return row(t.id, t.name, t.dates, t.sw); }).join('') + row('classic', 'Classic', 'The original colours, no seasons', ['#0071E3', '#5E5CE6', '#30B0C7']) + '</div>';
+}
+/*THEMES-END*/
 function themeNow() { try { return localStorage.getItem('pl-theme') || 'auto'; } catch (e) { return 'auto'; } }
 function hueOfName(n) { let h = 0; String(n).split('').forEach(function (c) { h = (h * 31 + c.charCodeAt(0)) % 360; }); return h; }
 applyTheme();
@@ -4095,7 +4143,7 @@ function addTapsBulk(text) {
 function addHTML() {
   const link = S.profile.appLink || '';
   const tn = themeNow();
-  const appear = '<section><h2>Appearance</h2><div class="card pad"><div class="seg" style="grid-template-columns:repeat(4,1fr)">' + [['auto', 'Auto'], ['sky', 'Sky'], ['light', 'Light'], ['dark', 'Dark']].map(function (x) { return '<button data-act="theme-set" data-v="' + x[0] + '" aria-pressed="' + (tn === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>' + (tn === 'sky' ? (function () { const s = skyNow(new Date()); return '<p class="small muted" style="margin:10px 0 0">Right now: ' + s.name + '. Colours follow the sun on your phone clock: sunrise about ' + hm(s.sr) + ', sunset about ' + hm(s.ss) + ' (estimated).</p>'; })() : '<p class="small muted" style="margin:10px 0 0">Sky: colours slowly change through sunrise, midday, sunset and night.</p>') + '<label class="inline" style="margin-top:12px"><input type="checkbox" data-act="season-set"' + (seasonOn() ? ' checked' : '') + '> Winter theme: green, red and gold colours with light snow.</label><label class="inline" style="margin-top:12px"><input type="checkbox" data-act="quiet-set"' + (quietOn() ? ' checked' : '') + '> Quiet mode: blur the amounts. Tap one to show it.</label></div></section>';
+  const appear = '<section><h2>Appearance</h2><div class="card pad"><div class="seg" style="grid-template-columns:repeat(4,1fr)">' + [['auto', 'Auto'], ['sky', 'Sky'], ['light', 'Light'], ['dark', 'Dark']].map(function (x) { return '<button data-act="theme-set" data-v="' + x[0] + '" aria-pressed="' + (tn === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>' + (tn === 'sky' ? (function () { const s = skyNow(new Date()); return '<p class="small muted" style="margin:10px 0 0">Right now: ' + s.name + '. Colours follow the sun on your phone clock: sunrise about ' + hm(s.sr) + ', sunset about ' + hm(s.ss) + ' (estimated).</p>'; })() : '<p class="small muted" style="margin:10px 0 0">Sky: colours slowly change through sunrise, midday, sunset and night.</p>') + themePickerHTML() + '<label class="inline" style="margin-top:12px"><input type="checkbox" data-act="quiet-set"' + (quietOn() ? ' checked' : '') + '> Quiet mode: blur the amounts. Tap one to show it.</label></div></section>';
   const tmpl = (link || 'YOUR-APP-LINK') + '#tap-[Date]-[Amount]-[Merchant]~~[Card or Pass]';
   return appear + '<section><h2>Quick add</h2><div class="card pad stack"><label>Merchant and amount<input id="qa" type="text" placeholder="Blue Bottle 5.50" autocomplete="off"></label>' +
     '<div class="btns"><button class="btn" data-act="quick-add">Add expense</button>' + (function () { const lm = lastManual(); return lm ? '<button class="btn ghost" data-act="repeat-last">Repeat: ' + esc(lm.m.length > 16 ? lm.m.slice(0, 15) + '…' : lm.m) + ' ' + (lm.oa != null && lm.oc ? moneyIn(lm.oa, lm.oc) : money(lm.a)) + '</button>' : ''; })() + '</div><div class="small muted" id="qahint">Type, or tap the microphone key on your keyboard and say, for example, Blue Bottle five fifty.</div></div></section>' +
@@ -5590,7 +5638,7 @@ function onAction(act, el) {
       mutate(function () { const p = S.profile; p.histSkip = {}; if (n > 0) ok.slice(0, Math.max(0, ok.length - n)).forEach(function (k) { p.histSkip[k] = true; }); markProfile(); });
       render(); break;
     }
-    case 'season-set': { try { localStorage.setItem('pl-season', el.checked ? 'on' : 'off'); } catch (e) { /* ignore */ } applySeason(); applyTheme(); render(); break; }
+    case 'theme-pick': { try { localStorage.setItem('pl-theme-pick', el.dataset.id); } catch (e) { /* ignore */ } applySeason(); applyTheme(); render(); break; }
     case 'theme-set': { try { localStorage.setItem('pl-theme', el.dataset.v); } catch (e) { /* ignore */ } applyTheme(); render(); break; }
     case 'carry-fwd': case 'carry-save': case 'carry-skip': {
       const pk = L.addMonths(viewKey, -1);
