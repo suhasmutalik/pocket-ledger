@@ -767,7 +767,7 @@ html.sky #sheet .card, html.sky #sheet .fold { background: var(--surface); }
 <nav class="tabs" aria-label="Sections"><div class="in" id="tabs"></div></nav>
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="sheet" hidden></div>
-<script>window.__OFFLINE__ = true; window.__BUILD__ = '05 Dec 14:20'; window.__BUILDMS__ = 1796509240753; window.__BID__ = '2026-12-05 14:20:40'; window.__VER__ = 170; window.__NOTES__ = [{"v": 170, "date": "2026-12-05", "title": "Bills: paid from", "notes": ["Each monthly bill now has a Paid from choice: ABN AMRO bank, ING Betaalpas or the ABN credit card.", "Bills paid from the credit card count as card purchases on the next card bill, not as taken from the bank.", "Changing it also updates this salary month's entries for that bill."]}, {"v": 169, "date": "2026-12-04", "title": "Seasonal themes", "notes": ["Six seasonal themes: Winter, New Year, Late winter, Spring, Summer and Autumn, each in light and dark.", "Auto follows the date. Pick any theme, or Classic, in Settings under Appearance.", "The opening screen, charts, buttons and the tab bar follow the theme.", "Snow on Winter, slow sparkles on New Year; none with Reduce Motion."]}, {"v": 168, "date": "2026-12-03", "title": "Cards used this period", "notes": ["The Account or card filter now lists only the cards and accounts used in the period you are viewing.", "ABN AMRO Betaalpas always means the ABN AMRO bank account. Different spellings are merged automatically.", "Number-only cards now read Card ending 1893."]}];</script>
+<script>window.__OFFLINE__ = true; window.__BUILD__ = '15 Dec 03:00'; window.__BUILDMS__ = 1797332456755; window.__BID__ = '2026-12-15 03:00:56'; window.__VER__ = 171; window.__NOTES__ = [{"v": 171, "date": "2026-12-15", "title": "Cancelled trips and refunds", "notes": ["New Cancel trip button on a trip: cancelled before it started, or cut short while you were away.", "Say how much of each cost comes back. The trip shows paid, refund expected, received, still to come and lost.", "Add flights or hotels you paid before the trip. Refunds due show in Money you are expecting.", "Tap Received when a refund arrives: choose where it arrived, then optionally split it into savings pots or the credit card bill."]}, {"v": 170, "date": "2026-12-05", "title": "Bills: paid from", "notes": ["Each monthly bill now has a Paid from choice: ABN AMRO bank, ING Betaalpas or the ABN credit card.", "Bills paid from the credit card count as card purchases on the next card bill, not as taken from the bank.", "Changing it also updates this salary month's entries for that bill."]}, {"v": 169, "date": "2026-12-04", "title": "Seasonal themes", "notes": ["Six seasonal themes: Winter, New Year, Late winter, Spring, Summer and Autumn, each in light and dark.", "Auto follows the date. Pick any theme, or Classic, in Settings under Appearance.", "The opening screen, charts, buttons and the tab bar follow the theme.", "Snow on Winter, slow sparkles on New Year; none with Reduce Motion."]}, {"v": 168, "date": "2026-12-03", "title": "Cards used this period", "notes": ["The Account or card filter now lists only the cards and accounts used in the period you are viewing.", "ABN AMRO Betaalpas always means the ABN AMRO bank account. Different spellings are merged automatically.", "Number-only cards now read Card ending 1893."]}];</script>
 <script>
 /* Pocket Ledger logic: pure functions, no DOM. */
 (function (root) {
@@ -1860,7 +1860,7 @@ function tripSummary(months, trip, todayStr) {
 }
 
 function tripAllowance(trip, todayStr) {
-  if (!trip || trip.kind === 'personal' || !(trip.alAmt > 0)) return null;
+  if (!trip || trip.kind === 'personal' || !(trip.alAmt > 0) || (trip.cx && !trip.cx.stop)) return null;
   const T = tripSummary({}, trip, todayStr);
   const minDays = trip.alAfter >= 0 && trip.alAfter !== '' && trip.alAfter != null ? Number(trip.alAfter) : 28;
   const qualifies = T.days >= minDays;
@@ -2891,7 +2891,7 @@ function catIcon(t) {
 function txRow(t) {
   const inc = t.c === 'Income';
   return '<button class="tx" data-act="edit-tx" data-id="' + esc(t.id) + '">' + catIcon(t) + '<span class="tx-main"><span class="tx-m">' + esc(t.m) + '</span>' +
-    '<span class="tx-sub">' + L.dateLabel(t.d) + ' &middot; <span class="chip">' + esc(t.c) + '</span>' + (t.src === 'tap' ? '<span class="tag">Apple Pay</span>' : '') + (t.reimb ? '<span class="tag">Paid back</span>' : '') + (t.fundDone ? '<span class="tag" data-act="goto-pot" data-id="' + esc((t.fund || '').slice(2)) + '">From ' + esc(potName((t.fund || '').slice(2))) + ' &rsaquo;</span>' : '') + (t.card ? '<span class="tag">' + (L.isCredit(S.profile, t.card) ? 'Credit card' + ((S.profile.cardLast4 || {})[t.card] ? ' ....' + S.profile.cardLast4[t.card] : '') : esc(t.card)) + '</span>' : '') + (t.src === 'bill' ? '<span class="tag">Bill</span>' : '') + (t.c === 'Income' && t.it && t.it !== 'base' ? '<span class="tag">' + incomeTypeName(t.it) + '</span>' : '') + (t.tr ? '<span class="tag">Trip</span>' : '') + '</span></span>' +
+    '<span class="tx-sub">' + L.dateLabel(t.d) + ' &middot; <span class="chip">' + esc(t.c) + '</span>' + (t.src === 'tap' ? '<span class="tag">Apple Pay</span>' : '') + (t.reimb ? '<span class="tag">Paid back</span>' : '') + (t.fundDone ? '<span class="tag" data-act="goto-pot" data-id="' + esc((t.fund || '').slice(2)) + '">From ' + esc(potName((t.fund || '').slice(2))) + ' &rsaquo;</span>' : '') + (t.card ? '<span class="tag">' + (L.isCredit(S.profile, t.card) ? 'Credit card' + ((S.profile.cardLast4 || {})[t.card] ? ' ....' + S.profile.cardLast4[t.card] : '') : esc(t.card)) + '</span>' : '') + (t.src === 'bill' ? '<span class="tag">Bill</span>' : '') + (t.src === 'refund' ? '<span class="tag">Refund</span>' : '') + (t.c === 'Income' && t.it && t.it !== 'base' ? '<span class="tag">' + incomeTypeName(t.it) + '</span>' : '') + (t.tr ? '<span class="tag">Trip</span>' : '') + '</span></span>' +
     '<span class="amt mono' + (t.a < 0 ? ' pos' : '') + '">' + (t.a < 0 ? '+' : '') + money(Math.abs(t.a), true) + (t.oc ? '<span class="tx-sub" style="display:block;text-align:right">' + esc(t.oc) + ' ' + Number(t.oa).toFixed(2) + '</span>' : '') + '</span></button>';
 }
 
@@ -3764,29 +3764,127 @@ function billsHTML() {
     '<p class="small muted" style="margin:0 0 8px;width:100%">Tap a category to change it. Your own categories can be renamed or deleted.</p>' +
     L.catsOf(S.profile).map(function (c) { const mine = (S.profile.cats || []).some(function (x) { return x.name === c; }); return '<button class="pill" data-act="cat-edit" data-cat="' + esc(c) + '">' + ce(c) + ' &middot; ' + (L.typeOf(S.profile, c) === 'fixed' ? 'fixed' : 'variable') + (mine ? ' \u270E' : '') + '</button>'; }).join('') + '</div></section>';
 }
+
+/* ---------- cancelled trips and refunds ---------- */
+function cxItems(t) {
+  const out = [];
+  Object.keys(S.months).forEach(function (k) { S.months[k].forEach(function (x) {
+    if ((x.tr === t.id || x.pin === t.id) && x.c !== 'Income' && x.c !== 'Transfer' && x.src !== 'refund' && Number(x.a) > 0) out.push(x);
+  }); });
+  out.sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : 0; });
+  return out;
+}
+function rfDest(x) {
+  if (x.fundDone && x.fund && x.fund.indexOf('g:') === 0) return potName(x.fund.slice(2)) + ' (savings pot)';
+  if (x.card) return x.card === 'ABN AMRO Credit Card' ? 'ABN credit card' : x.card;
+  return 'the account you paid from';
+}
+function r2c(v) { return Math.round(v * 100) / 100; }
+function cxStats(t) {
+  const items = cxItems(t), o = { items: items, paid: 0, exp: 0, got: 0, pend: 0, lost: 0, und: 0, dest: {} };
+  items.forEach(function (x) {
+    const a = Number(x.a) || 0, g = Number(x.rfGot) || 0;
+    o.paid += a; o.got += g;
+    if (x.rf == null) { o.und += Math.max(0, a - g); return; }
+    const rf = Math.min(a, Number(x.rf) || 0), pe = Math.max(0, rf - g);
+    o.exp += rf; o.pend += pe; o.lost += a - rf;
+    if (pe > 0.004) { const d = rfDest(x); o.dest[d] = (o.dest[d] || 0) + pe; }
+  });
+  ['paid', 'exp', 'got', 'pend', 'lost', 'und'].forEach(function (k) { o[k] = r2c(o[k]); });
+  return o;
+}
+function cxBlock(t) {
+  const C = cxStats(t), td = L.today();
+  const dKeys = Object.keys(C.dest);
+  const row = function (x) {
+    const a = Number(x.a) || 0, g = Number(x.rfGot) || 0, pe = x.rf == null ? 0 : Math.max(0, Math.min(a, x.rf) - g);
+    const when = x.d < t.start ? 'booked before the trip' : (t.cx.stop && x.d > t.cx.stop ? 'after you left' : '');
+    const st = x.rf == null ? '<span class="small muted">Not decided</span>' : (x.rf <= 0.004 && !g ? '<span class="small neg">Nothing back</span>' : '<span class="small">Back: ' + money(Math.min(a, x.rf), true) + (g > 0 ? ' (got ' + money(g, true) + ')' : '') + '</span>');
+    return '<div class="kv"><span>' + esc(x.m) + '<span class="small muted" style="display:block">' + L.dateLabel(x.d) + ' &middot; paid ' + money(a, true) + (when ? ' &middot; ' + when : '') + ' &middot; ' + esc(rfDest(x)) + '</span></span><span class="mono" style="text-align:right">' + st + (pe > 0.004 ? '<br><button class="btn sm" data-act="rf-got" data-id="' + esc(x.id) + '">Received</button>' : '') + '</span></div>';
+  };
+  return '<div class="note"><b>' + (t.cx.stop ? 'Trip cut short' : 'Trip cancelled') + '</b> on ' + L.dateLabel(t.cx.d) + '. This shows what you paid, what comes back and what is lost.</div>' +
+    '<div class="kv"><span>Paid for this trip</span><span class="mono"><b>' + money(C.paid, true) + '</b></span></div>' +
+    '<div class="kv"><span>Refund expected</span><span class="mono"><b>' + money(C.exp, true) + '</b></span></div>' +
+    '<div class="kv"><span>Already received</span><span class="mono pos"><b>' + money(C.got, true) + '</b></span></div>' +
+    '<div class="kv"><span>Still to come</span><span class="mono"><b>' + money(C.pend, true) + '</b></span></div>' +
+    '<div class="kv"><span>Lost (not coming back)</span><span class="mono neg"><b>' + money(C.lost, true) + '</b></span></div>' +
+    (C.und > 0.004 ? '<div class="kv"><span>Not decided yet<span class="small muted" style="display:block">Tap Set refunds and fill these in</span></span><span class="mono"><b>' + money(C.und, true) + '</b></span></div>' : '') +
+    (dKeys.length ? '<div class="small muted" style="margin-top:6px"><b>Where the refund arrives</b></div>' + dKeys.map(function (d) { return '<div class="kv"><span>' + esc(d) + '</span><span class="mono"><b>' + money(C.dest[d], true) + '</b></span></div>'; }).join('') + '<div class="small muted">When it arrives, tap Received. You can then put part of it into savings pots or pay the credit card bill with it.</div>' : '') +
+    '<div class="btns"><button class="btn sm" data-act="rf-open" data-id="' + esc(t.id) + '">Set refunds</button><button class="btn sm ghost" data-act="rf-add" data-id="' + esc(t.id) + '">Add a prepaid cost</button><button class="btn sm ghost" data-act="cx-undo" data-id="' + esc(t.id) + '">Undo cancel</button></div>' +
+    (C.items.length ? '<details style="margin-top:8px"><summary class="small" style="cursor:pointer;font-weight:600">Refunds by item (' + C.items.length + ')</summary><div class="list">' + C.items.map(row).join('') + '</div></details>' : '<div class="small muted">No costs on this trip yet. Tap Add a prepaid cost for flights or hotels you paid before.</div>');
+}
+function tripById(id) { return (S.profile.trips || []).filter(function (x) { return x.id === id; })[0]; }
+function cxSheet(id) {
+  const t = tripById(id); if (!t) return;
+  const td = L.today(), started = t.start <= td;
+  openSheet('<h3>Cancel ' + esc(t.name) + '</h3><div class="stack"><p class="small muted">What you already paid stays on the trip. Next you say how much of it comes back.</p>' +
+    '<label>What happened<select id="cx-m" data-bind="cx-mode"><option value="full"' + (!started ? ' selected' : '') + '>Cancelled before it started</option><option value="cut"' + (started ? ' selected' : '') + '>Cut short: I was already there</option></select></label>' +
+    '<label>Cancelled on<input id="cx-d" type="date" value="' + td + '"></label>' +
+    '<div id="cx-sb"' + (started ? '' : ' hidden') + '><label>Last day you were there<input id="cx-s" type="date" value="' + (t.end && t.end < td && t.end >= t.start ? t.end : (started ? td : t.start)) + '"></label></div>' +
+    '<div class="btns"><button class="btn" data-act="cx-go" data-id="' + esc(id) + '">Cancel the trip</button><button class="btn ghost" data-act="sheet-close">Back</button></div></div>');
+}
+function rfSheet(id) {
+  const t = tripById(id); if (!t) return;
+  const items = cxItems(t);
+  openSheet('<h3>How much comes back?</h3><div class="stack"><p class="small muted">For each cost, type what you expect back. Type 0 if nothing comes back. Leave it empty if you do not know yet.</p>' +
+    '<div class="btns"><button class="btn sm ghost" data-act="rf-fill" data-v="all">Everything back</button><button class="btn sm ghost" data-act="rf-fill" data-v="none">Nothing back</button><button class="btn sm ghost" data-act="rf-fill" data-v="clear">Clear</button></div>' +
+    (items.length ? items.map(function (x, i) {
+      const when = x.d < t.start ? ' &middot; booked before the trip' : (t.cx && t.cx.stop && x.d > t.cx.stop ? ' &middot; after you left' : '');
+      return '<label>' + esc(x.m) + ' <span class="muted small">paid ' + money(x.a, true) + ' on ' + L.dateLabel(x.d) + when + '</span><input id="rf-' + i + '" data-a="' + x.a + '" data-x="' + esc(x.id) + '" type="number" inputmode="decimal" step="0.01" min="0" max="' + x.a + '" placeholder="Not sure yet" value="' + (x.rf != null ? x.rf : '') + '"></label>';
+    }).join('') : '<div class="empty">No costs on this trip yet. Use Add a prepaid cost.</div>') +
+    '<div class="btns"><button class="btn" data-act="rf-save" data-id="' + esc(id) + '">Save</button><button class="btn ghost" data-act="sheet-close">Cancel</button></div></div>');
+}
+function rfAddSheet(id) {
+  const t = tripById(id); if (!t) return;
+  openSheet('<h3>Add a prepaid cost</h3><div class="stack"><p class="small muted">For something you paid for ' + esc(t.name) + ' before the trip, like a flight or hotel. It stays out of your monthly budget.</p>' +
+    '<label>What<input id="ra-m" type="text" placeholder="Flight, hotel..."></label>' +
+    '<div class="grid2"><label>Amount paid<input id="ra-a" type="number" inputmode="decimal" step="0.01" min="0"></label><label>Paid on<input id="ra-d" type="date" value="' + L.today() + '"></label></div>' +
+    '<label>Category<select id="ra-c">' + catOptions('Travel', false) + '</select></label>' +
+    '<label>Paid from<select id="ra-card"><option value="">Not sure</option>' + ACCTS.map(function (a) { return '<option value="' + esc(a[0]) + '">' + esc(a[0] === 'ABN AMRO Credit Card' ? 'ABN credit card' : a[0]) + '</option>'; }).join('') + '</select></label>' +
+    '<label>Refund expected (optional)<input id="ra-rf" type="number" inputmode="decimal" step="0.01" min="0" placeholder="Not sure yet"></label>' +
+    '<div class="btns"><button class="btn" data-act="rf-add-go" data-id="' + esc(id) + '">Add</button><button class="btn ghost" data-act="sheet-close">Cancel</button></div></div>');
+}
+function rfGotSheet(xid) {
+  const f = findTx(xid); if (!f) return;
+  const x = f.t, t = tripById(x.pin || x.tr); if (!t) return;
+  const a = Number(x.a) || 0, pe = r2c(Math.max(0, Math.min(a, Number(x.rf) || 0) - (Number(x.rfGot) || 0)));
+  const potFund = x.fundDone && x.fund && x.fund.indexOf('g:') === 0 && goalById(x.fund.slice(2));
+  const gs = S.profile.goals || [];
+  openSheet('<h3>Refund received</h3><div class="stack"><p class="small muted">' + esc(x.m) + ' (' + esc(t.name) + '). Paid ' + money(a, true) + ', still expected ' + money(pe, true) + '.</p>' +
+    '<div class="grid2"><label>Amount that arrived<input id="rg-a" type="number" inputmode="decimal" step="0.01" min="0" value="' + pe.toFixed(2) + '"></label><label>Date<input id="rg-d" type="date" value="' + L.today() + '"></label></div>' +
+    '<label class="inline"><input type="checkbox" id="rg-all" checked> This is all I get for this item</label>' +
+    (potFund ? '<p class="note">You paid this from the pot <b>' + esc(potFund.name) + '</b>, so the refund goes back into that pot.</p>' :
+      '<label>It arrived in<select id="rg-to"><option value="">' + esc(rfDest(x).replace(/^./, function (c) { return c.toUpperCase(); })) + '</option>' + ACCTS.filter(function (z) { return z[0] !== x.card; }).map(function (z) { return '<option value="' + esc(z[0]) + '">' + esc(z[0] === 'ABN AMRO Credit Card' ? 'ABN credit card' : z[0]) + '</option>'; }).join('') + '</select></label>' +
+      '<p class="small muted">Optional: put part of it straight into savings, or use it for the credit card bill.</p>' + splitHelpHTML(gs[0]) + splitFieldsHTML(null)) +
+    '<div class="btns"><button class="btn" data-act="rf-got-save" data-id="' + esc(xid) + '">Save</button><button class="btn ghost" data-act="sheet-close">Cancel</button></div></div>');
+  if (!potFund) wireSplit(function () { return parseFloat(val('rg-a')) || 0; });
+}
 function tripsHTML() {
   const trips = (S.profile.trips || []).slice().sort(function (a, b) { return a.start < b.start ? 1 : a.start > b.start ? -1 : 0; });
   const td = L.today(), tl = function (d) { return L.dateLabel(d) + (d.slice(0, 4) !== td.slice(0, 4) ? ' ' + d.slice(0, 4) : ''); };
   const isUp = function (t) { return t.start > td; };
-  const act = trips.filter(function (t) { return !isUp(t) && (!t.end || t.end >= td); });
-  const up = trips.filter(isUp).sort(function (a, b) { return a.start < b.start ? -1 : 1; });
-  const past = trips.filter(function (t) { return !isUp(t) && t.end && t.end < td; });
+  const cxd = trips.filter(function (t) { return t.cx; });
+  const act = trips.filter(function (t) { return !t.cx && !isUp(t) && (!t.end || t.end >= td); });
+  const up = trips.filter(function (t) { return !t.cx && isUp(t); }).sort(function (a, b) { return a.start < b.start ? -1 : 1; });
+  const past = trips.filter(function (t) { return !t.cx && !isUp(t) && t.end && t.end < td; });
   const card = function (t) {
     const T = L.tripSummary(S.months, t, L.today());
     const personal = t.kind === 'personal';
-    const hasPlan = personal ? t.budget > 0 : t.perDiem > 0;
+    const cxFull = !!(t.cx && !t.cx.stop);
+    const hasPlan = !cxFull && (personal ? t.budget > 0 : t.perDiem > 0);
     const over = hasPlan && T.spent > T.received;
     const cats = Object.keys(T.byCat).sort(function (a, b) { return T.byCat[b] - T.byCat[a]; });
     const txs = [];
     Object.keys(S.months).forEach(function (k) { S.months[k].forEach(function (x) { if (x.tr === t.id) txs.push(x); }); });
     txs.sort(function (a, b) { return a.d < b.d ? 1 : a.d > b.d ? -1 : 0; });
     return '<div class="card">' +
-      '<div class="pad stack"><div class="sec-head"><h3>' + esc(t.name) + '</h3><span><button class="link" data-act="edit-trip" data-id="' + esc(t.id) + '">Edit</button>' + (t.end ? '' : ' <button class="link" data-act="end-trip" data-id="' + esc(t.id) + '">End trip</button>') + '</span></div>' +
-      '<div class="pill wrapit ' + (isUp(t) || !(t.end && t.end < td) ? 'good' : '') + '" style="align-self:flex-start">' + (isUp(t) ? 'Upcoming &middot; starts ' + tl(t.start).replace(/ /g, '&nbsp;') + ' &middot; in&nbsp;' + L.daysBetween(td, t.start) + '&nbsp;days' : t.end && t.end < td ? 'Ended &middot; ' + tl(t.start) + ' to ' + tl(t.end) : t.end ? 'Active &middot; ' + tl(t.start) + ' to ' + tl(t.end) : 'Open since ' + tl(t.start) + (t.auto ? ' &middot; automatic' : '')) + '</div>' +
-      (t.cur !== S.profile.currency ? '<div class="pill info" style="align-self:flex-start">Total so far: about ' + money(T.spentHome) + '</div>' : '') + '<div class="muted small mono">' + (personal ? 'Personal' : 'Business') + ' &middot; ' + L.dateLabel(t.start) + (t.end ? ' to ' + L.dateLabel(t.end) : ' to today') + ' &middot; ' + T.days + (T.days === 1 ? ' day' : ' days') + ' &middot; ' + t.cur + '</div>' +
-      '<div class="sums" style="margin:0 -14px"><div><span class="k">Spent</span><span class="v">' + moneyIn(T.spent, t.cur) + '</span></div><div><span class="k">' + (personal ? 'Budget' : 'Per diem') + '</span><span class="v">' + (hasPlan ? moneyIn(T.received, t.cur) : '\u2013') + '</span></div><div><span class="k">' + (over ? 'Over by' : 'Left') + '</span><span class="v" style="color:var(--' + (hasPlan ? (over ? 'bad' : 'good') : 'muted') + ')">' + (hasPlan ? moneyIn(Math.abs(T.left), t.cur) : '\u2013') + '</span></div></div>' +
-      (hasPlan ? bar(pct(T.spent, T.received), over ? 'bad' : 'good') + '<div class="small muted mono">' + moneyIn(T.perDay, t.cur) + ' a day spent' + (personal ? '' : ' of ' + moneyIn(t.perDiem, t.pdCur || t.cur) + ' per diem') + ' &middot; about ' + money(T.spentHome) + '</div>' : '<div class="note">Set ' + (personal ? 'a budget' : 'your per diem per day') + ' (Edit) to see what is left. About ' + money(T.spentHome) + ' spent so far.</div>') +
-      (personal ? (function () {
+      '<div class="pad stack"><div class="sec-head"><h3>' + esc(t.name) + '</h3><span><button class="link" data-act="edit-trip" data-id="' + esc(t.id) + '">Edit</button>' + (t.end ? '' : ' <button class="link" data-act="end-trip" data-id="' + esc(t.id) + '">End trip</button>') + (!t.cx && (isUp(t) || !t.end || t.end >= td) ? ' <button class="link" data-act="cx-open" data-id="' + esc(t.id) + '">Cancel trip</button>' : '') + '</span></div>' +
+      '<div class="pill wrapit ' + (t.cx ? '' : isUp(t) || !(t.end && t.end < td) ? 'good' : '') + '" style="align-self:flex-start">' + (t.cx ? (t.cx.stop ? 'Cut short &middot; you left on ' + tl(t.cx.stop).replace(/ /g, '&nbsp;') : 'Cancelled before it started') : isUp(t) ? 'Upcoming &middot; starts ' + tl(t.start).replace(/ /g, '&nbsp;') + ' &middot; in&nbsp;' + L.daysBetween(td, t.start) + '&nbsp;days' : t.end && t.end < td ? 'Ended &middot; ' + tl(t.start) + ' to ' + tl(t.end) : t.end ? 'Active &middot; ' + tl(t.start) + ' to ' + tl(t.end) : 'Open since ' + tl(t.start) + (t.auto ? ' &middot; automatic' : '')) + '</div>' +
+      (t.cur !== S.profile.currency ? '<div class="pill info" style="align-self:flex-start">Total so far: about ' + money(T.spentHome) + '</div>' : '') + '<div class="muted small mono">' + (personal ? 'Personal' : 'Business') + ' &middot; ' + (cxFull ? 'Planned from ' + L.dateLabel(t.start) : L.dateLabel(t.start) + (t.end ? ' to ' + L.dateLabel(t.end) : ' to today') + ' &middot; ' + T.days + (T.days === 1 ? ' day' : ' days')) + ' &middot; ' + t.cur + '</div>' +
+      (cxFull ? '' : '<div class="sums" style="margin:0 -14px"><div><span class="k">Spent</span><span class="v">' + moneyIn(T.spent, t.cur) + '</span></div><div><span class="k">' + (personal ? 'Budget' : 'Per diem') + '</span><span class="v">' + (hasPlan ? moneyIn(T.received, t.cur) : '\u2013') + '</span></div><div><span class="k">' + (over ? 'Over by' : 'Left') + '</span><span class="v" style="color:var(--' + (hasPlan ? (over ? 'bad' : 'good') : 'muted') + ')">' + (hasPlan ? moneyIn(Math.abs(T.left), t.cur) : '\u2013') + '</span></div></div>') +
+      (hasPlan ? bar(pct(T.spent, T.received), over ? 'bad' : 'good') + '<div class="small muted mono">' + moneyIn(T.perDay, t.cur) + ' a day spent' + (personal ? '' : ' of ' + moneyIn(t.perDiem, t.pdCur || t.cur) + ' per diem') + ' &middot; about ' + money(T.spentHome) + '</div>' : cxFull ? '' : '<div class="note">Set ' + (personal ? 'a budget' : 'your per diem per day') + ' (Edit) to see what is left. About ' + money(T.spentHome) + ' spent so far.</div>') +
+      (t.cx ? cxBlock(t) : '') +
+      (personal && !cxFull ? (function () {
         const F = tripFundDue(t), src = {};
         Object.keys(S.months).forEach(function (k) { S.months[k].forEach(function (x) { if (x.tr !== t.id || x.c === 'Income' || x.c === 'Transfer' || x.reimb) return; const f = L.fundOf(S.profile, t, x); src[f] = (src[f] || 0) + (Number(x.a) || 0); }); });
         const keys = Object.keys(src).sort();
@@ -3798,7 +3896,7 @@ function tripsHTML() {
         }).join('') + '<div class="small muted">Salary part counts in Left from salary. Savings amounts have been taken from the pot.</div>';
       })() : '') +
       (T.reimb > 0.005 ? '<div class="kv"><span>Employer pays back<span class="small muted" style="display:block">Not counted in your spending</span></span><span class="mono"><b>' + moneyIn(T.reimb, t.cur) + '</b>' + (t.cur !== S.profile.currency ? ' <span class="small muted">about ' + money(T.reimbHome) + '</span>' : '') + '</span></div>' : '') +
-      (!personal && t.perDiem > 0 ? (function () {
+      (!personal && t.perDiem > 0 && !cxFull ? (function () {
         const m = tripMoney(t);
         const moveLeft = Math.round((m.left - (t.moved || 0)) * 100) / 100;
         return '<div class="btns" style="align-items:center">' +
@@ -3818,7 +3916,7 @@ function tripsHTML() {
       '</div>' +
       (cats.length ? '<div class="list" style="border-top:1px solid var(--line)">' + cats.map(function (c) { return '<div class="cat"><div class="top-row"><span>' + ce(c) + '</span><span class="mono"><b>' + moneyIn(T.byCat[c], t.cur) + '</b></span></div>' + bar(pct(T.byCat[c], T.spent), 'var') + '</div>'; }).join('') + '</div>' : '') +
       (txs.length ? '<details style="border-top:1px solid var(--line)"><summary class="pad" style="cursor:pointer;font-weight:600;font-size:14px">Entries (' + txs.length + ')</summary><div class="list">' + txs.slice(0, 60).map(txRow).join('') + '</div></details>' : '') +
-      (t.end ? '' : '<div class="pad" style="border-top:1px solid var(--line)"><button class="btn ghost sm" data-act="end-trip" data-id="' + esc(t.id) + '">End this trip</button></div>') +
+      (t.end || t.cx ? '' : '<div class="pad" style="border-top:1px solid var(--line)"><button class="btn ghost sm" data-act="end-trip" data-id="' + esc(t.id) + '">End this trip</button></div>') +
       '</div>';
   };
   const hasFx = S.profile.fx && S.profile.fx.cur;
@@ -3826,6 +3924,7 @@ function tripsHTML() {
     '<p class="small muted">Trip spending and per diem stay out of your monthly budget. While a trip is active, quick adds and Apple Pay taps are logged in its currency.' + (hasFx ? '' : ' Set a second currency in Budget to log in dollars or another currency.') + '</p></section>' +
     (act.length ? '<section>' + act.map(card).join('') + '</section>' : '<section><div class="card empty">Not travelling. Log something in your second currency or tap Start a trip and it shows up here.</div></section>') +
     (up.length ? '<section><h2>Upcoming trips</h2><div class="stack">' + up.map(card).join('') + '</div></section>' : '') +
+    (cxd.length ? '<section><h2>Cancelled trips</h2><div class="stack">' + cxd.map(card).join('') + '</div></section>' : '') +
     (past.length ? '<section><h2>Past trips</h2><div class="stack">' + past.map(card).join('') + '</div></section>' : '');
 }
 function goalProgress(g) {
@@ -3854,7 +3953,14 @@ function expectedItems() {
   const rows = [];
   (S.profile.owed || []).forEach(function (o) { if (!o.got) rows.push({ kind: 'owed', id: o.id, name: o.name, who: o.who, amount: o.amount, pot: o.pot }); });
   (S.profile.trips || []).forEach(function (t) {
-    if (t.kind === 'personal' || !(t.perDiem > 0) || t.pdPaid) return;
+    if (!t.cx) return;
+    cxItems(t).forEach(function (x) {
+      const pe = r2c(Math.max(0, Math.min(Number(x.a) || 0, Number(x.rf) || 0) - (Number(x.rfGot) || 0)));
+      if (x.rf != null && pe > 0.004) rows.push({ kind: 'refund', id: x.id, trip: t.id, name: 'Refund: ' + x.m, who: t.name + ' \u00b7 back to ' + rfDest(x), amount: pe });
+    });
+  });
+  (S.profile.trips || []).forEach(function (t) {
+    if (t.kind === 'personal' || !(t.perDiem > 0) || t.pdPaid || (t.cx && !t.cx.stop)) return;
     const m = tripMoney(t);
     if (m.pay > 0) rows.push({ kind: 'perdiem', id: t.id, name: 'Per diem: ' + t.name, who: t.end ? 'Employer' : 'Employer, so far', amount: Math.round(m.pay * 100) / 100 });
   });
@@ -3960,7 +4066,7 @@ function savingsHTML() {
     wishlistHTML(exp) +
     '<section><div class="sec-head"><h2>Money you are expecting</h2><button class="link" data-act="new-owed">Add</button></div>' +
     '<div class="card list">' + (exp.rows.length ? exp.rows.map(function (r) {
-      return '<div class="tx"><span class="tx-main"><span class="tx-m">' + esc(r.name) + '</span><span class="tx-sub">' + esc(r.who || '') + (r.pot ? ' &middot; into ' + esc(potName(r.pot)) : '') + '</span></span><span style="display:flex;gap:10px;align-items:center"><span class="amt mono pos">+' + money(r.amount, true) + '</span><button class="btn sm ghost" data-act="' + (r.kind === 'owed' ? 'owed-edit' : 'edit-trip') + '" data-id="' + esc(r.id) + '">Edit</button><button class="btn sm ghost" data-act="' + (r.kind === 'owed' ? 'owed-got' : r.kind === 'allow' ? 'al-open' : 'pd-got') + '" data-id="' + esc(r.id) + '">Received</button></span></div>';
+      return '<div class="tx"><span class="tx-main"><span class="tx-m">' + esc(r.name) + '</span><span class="tx-sub">' + esc(r.who || '') + (r.pot ? ' &middot; into ' + esc(potName(r.pot)) : '') + '</span></span><span style="display:flex;gap:10px;align-items:center"><span class="amt mono pos">+' + money(r.amount, true) + '</span><button class="btn sm ghost" data-act="' + (r.kind === 'owed' ? 'owed-edit' : r.kind === 'refund' ? 'rf-open' : 'edit-trip') + '" data-id="' + esc(r.kind === 'refund' ? r.trip : r.id) + '">Edit</button><button class="btn sm ghost" data-act="' + (r.kind === 'owed' ? 'owed-got' : r.kind === 'refund' ? 'rf-got' : r.kind === 'allow' ? 'al-open' : 'pd-got') + '" data-id="' + esc(r.id) + '">Received</button></span></div>';
     }).join('') : '<div class="empty">Nothing expected. Add money someone owes you, like a returned advance.</div>') + '</div>' +
     (got.length ? '<h3 class="small muted" style="margin:12px 0 4px">Received recently</h3><div class="card list">' + got.map(function (o) {
       const pl = (o.split || []).map(function (x) { return esc(potName(x[0])) + ' ' + money(x[1], true); });
@@ -5070,6 +5176,81 @@ function onAction(act, el) {
         markProfile(); syncAll();
       });
       closeSheet(); render(); toast('Trip deleted. Its entries count in your monthly budget again.'); break;
+    case 'cx-open': cxSheet(el.dataset.id); break;
+    case 'cx-go': {
+      const t = tripById(el.dataset.id); if (!t) break;
+      const cut = val('cx-m') === 'cut', d = val('cx-d') || L.today(), stop = cut ? val('cx-s') : '';
+      if (cut && (!stop || stop < t.start)) { toast('Pick the last day you were there, on or after the first day'); break; }
+      mutate(function () {
+        Object.keys(S.months).forEach(function (k) { S.months[k].forEach(function (x) { if (x.tr === t.id && !x.pin) { x.pin = t.id; markMonth(k); } }); });
+        t.cx = { d: d, stop: stop, oldEnd: t.end || '' };
+        t.end = cut ? stop : L.addDays(t.start, -1);
+        markProfile(); syncAll();
+      });
+      render(); rfSheet(t.id); toast('Trip cancelled. Now say how much comes back.'); break;
+    }
+    case 'cx-undo':
+      if (el.dataset.armed !== '1') { el.dataset.armed = '1'; el.textContent = 'Tap again to undo'; break; }
+      mutate(function () { const t = tripById(el.dataset.id); if (!t || !t.cx) return; t.end = t.cx.oldEnd || null; delete t.cx; markProfile(); syncAll(); });
+      render(); toast('Cancel undone. Refund amounts you typed are kept.'); break;
+    case 'rf-open': rfSheet(el.dataset.id); break;
+    case 'rf-add': rfAddSheet(el.dataset.id); break;
+    case 'rf-fill': {
+      document.querySelectorAll('[id^="rf-"][data-a]').forEach(function (i) { i.value = el.dataset.v === 'all' ? i.dataset.a : el.dataset.v === 'none' ? '0' : ''; });
+      break;
+    }
+    case 'rf-save': {
+      const ins = document.querySelectorAll('[id^="rf-"][data-a]');
+      mutate(function () {
+        ins.forEach(function (i) {
+          const f = findTx(i.dataset.x); if (!f) return;
+          const a = Number(f.t.a) || 0, g = Number(f.t.rfGot) || 0;
+          if (i.value === '') { if (!g) delete f.t.rf; }
+          else { const v = Math.max(g, Math.min(a, parseFloat(i.value) || 0)); f.t.rf = Math.round(v * 100) / 100; }
+          markMonth(f.k);
+        });
+        markProfile();
+      });
+      closeSheet(); render(); toast('Refunds saved'); break;
+    }
+    case 'rf-add-go': {
+      const t = tripById(el.dataset.id); if (!t) break;
+      const m = val('ra-m').trim(), a = numval('ra-a'), d = val('ra-d'), c = val('ra-c'), card = val('ra-card'), rf = val('ra-rf');
+      if (!m || !(a > 0) || !d) { toast('Fill in what, the amount and the date'); break; }
+      mutate(function () {
+        const x = { id: L.uid(), d: d, m: L.cleanMerchant(m), c: c, a: Math.round(a * 100) / 100, src: 'manual', pin: t.id };
+        if (card) x.card = card;
+        if (rf !== '') x.rf = Math.max(0, Math.min(x.a, parseFloat(rf) || 0));
+        addTx(x);
+      });
+      closeSheet(); render(); rfSheet(t.id); toast('Added to ' + t.name); break;
+    }
+    case 'rf-got': rfGotSheet(el.dataset.id); break;
+    case 'rf-got-save': {
+      const f = findTx(el.dataset.id); if (!f) break;
+      const x = f.t, t = tripById(x.pin || x.tr); if (!t) break;
+      const a = Number(x.a) || 0, pe = r2c(Math.max(0, Math.min(a, Number(x.rf) || 0) - (Number(x.rfGot) || 0)));
+      const amt = Math.round((numval('rg-a') || 0) * 100) / 100, d = val('rg-d') || L.today();
+      if (!(amt > 0)) { toast('Type the amount that arrived'); break; }
+      if (amt > pe + 0.005) { toast('That is more than the ' + money(pe, true) + ' you expected'); break; }
+      const pot = x.fundDone && x.fund && x.fund.indexOf('g:') === 0 ? goalById(x.fund.slice(2)) : null;
+      let sp = null;
+      if (!pot) { sp = readSplit(amt); if (!sp) break; }
+      const to = pot ? '' : val('rg-to'), all = $('#rg-all') && $('#rg-all').checked;
+      mutate(function () {
+        const e = { id: L.uid(), d: d, m: 'Refund: ' + x.m, c: x.c, a: -amt, src: 'refund', pin: t.id, rfOf: x.id };
+        const card = to || x.card; if (card) e.card = card;
+        addTx(e);
+        x.rfGot = Math.round(((Number(x.rfGot) || 0) + amt) * 100) / 100;
+        if (x.rf == null || x.rf < x.rfGot) x.rf = x.rfGot;
+        if (all) x.rf = x.rfGot;
+        markMonth(f.k);
+        if (pot) { pot.saved = Math.round((pot.saved + amt) * 100) / 100; (pot.log = pot.log || []).push({ d: d, a: amt, n: 'Refund: ' + x.m }); pot.log = pot.log.slice(-300); }
+        if (sp) applySplit(sp, 'Refund: ' + t.name);
+        markProfile();
+      });
+      closeSheet(); render(); toast('Refund of ' + money(amt, true) + ' recorded'); break;
+    }
     case 'new-bill': billSheet(); break;
     case 'save-bill': {
       const name = val('b-n').trim(), amt = numval('b-a'), cat = val('b-c'), day = Math.max(1, Math.min(31, parseInt(val('b-d'), 10) || 1));
@@ -6182,6 +6363,7 @@ document.addEventListener('change', function (e) {
     return;
   }
   if (id === 'applink') { mutate(function () { S.profile.appLink = el.value.trim().split('#')[0]; markProfile(); }); const t = $('#tmpl'); if (t) t.textContent = (S.profile.appLink || 'YOUR-APP-LINK') + '#tap-[Date]-[Amount]-[Merchant]~~[Card or Pass]'; return; }
+  if (bind === 'cx-mode') { const b = $('#cx-sb'); if (b) b.hidden = el.value !== 'cut'; return; }
   if (bind === 't-kind') { const per = el.value === 'personal'; $('#t-biz').hidden = per; $('#t-per').hidden = !per; const tf = $('#t-fund'); if (tf) tf.hidden = !per; return; }
   if (id === 'o-cur') { IMP.cur = el.value; return; }
   if (id === 'o-date' || id === 'o-sign') { IMP.opts.dateFmt = val('o-date') || 'auto'; if ($('#o-sign')) IMP.opts.sign = val('o-sign'); runParse(); renderImpBox(); return; }
