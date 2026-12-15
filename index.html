@@ -767,7 +767,7 @@ html.sky #sheet .card, html.sky #sheet .fold { background: var(--surface); }
 <nav class="tabs" aria-label="Sections"><div class="in" id="tabs"></div></nav>
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="sheet" hidden></div>
-<script>window.__OFFLINE__ = true; window.__BUILD__ = '15 Dec 03:39'; window.__BUILDMS__ = 1797334746162; window.__BID__ = '2026-12-15 03:39:06'; window.__VER__ = 175; window.__NOTES__ = [{"v": 175, "date": "2026-12-15", "title": "Credit card: dated for later", "notes": ["Card purchases dated after the next bill, for example a trip booking dated on the trip, now show as Dated for later on the credit card card, with the total on the card including them."]}, {"v": 174, "date": "2026-12-15", "title": "Refund: move it on", "notes": ["On Received you can always move part of the refund on: into any savings pot, a new savings account, or the credit card bill.", "What you do not place goes back to the pot it was paid from, or stays in the account you chose."]}, {"v": 173, "date": "2026-12-15", "title": "Refund: choose where it arrived", "notes": ["On Received you can now always choose where the refund arrived, also for costs paid from a savings pot.", "Choose the pot it came from, an account or card, or split it into other pots."]}, {"v": 172, "date": "2026-12-15", "title": "Move a booking to another trip", "notes": ["In a cancelled trip's refunds, tap Move to another trip on any cost, for example a flight you change to a new date.", "The amount already paid moves with it, so nothing counts twice. You can add the extra you pay for the change at the same time."]}, {"v": 171, "date": "2026-12-15", "title": "Cancelled trips and refunds", "notes": ["New Cancel trip button on a trip: cancelled before it started, or cut short while you were away.", "Say how much of each cost comes back. The trip shows paid, refund expected, received, still to come and lost.", "Add flights or hotels you paid before the trip. Refunds due show in Money you are expecting.", "Tap Received when a refund arrives: choose where it arrived, then optionally split it into savings pots or the credit card bill."]}, {"v": 170, "date": "2026-12-05", "title": "Bills: paid from", "notes": ["Each monthly bill now has a Paid from choice: ABN AMRO bank, ING Betaalpas or the ABN credit card.", "Bills paid from the credit card count as card purchases on the next card bill, not as taken from the bank.", "Changing it also updates this salary month's entries for that bill."]}, {"v": 169, "date": "2026-12-04", "title": "Seasonal themes", "notes": ["Six seasonal themes: Winter, New Year, Late winter, Spring, Summer and Autumn, each in light and dark.", "Auto follows the date. Pick any theme, or Classic, in Settings under Appearance.", "The opening screen, charts, buttons and the tab bar follow the theme.", "Snow on Winter, slow sparkles on New Year; none with Reduce Motion."]}, {"v": 168, "date": "2026-12-03", "title": "Cards used this period", "notes": ["The Account or card filter now lists only the cards and accounts used in the period you are viewing.", "ABN AMRO Betaalpas always means the ABN AMRO bank account. Different spellings are merged automatically.", "Number-only cards now read Card ending 1893."]}];</script>
+<script>window.__OFFLINE__ = true; window.__BUILD__ = '15 Dec 03:43'; window.__BUILDMS__ = 1797335013235; window.__BID__ = '2026-12-15 03:43:33'; window.__VER__ = 176; window.__NOTES__ = [{"v": 176, "date": "2026-12-15", "title": "Fix: refund counted twice on the card", "notes": ["A refund moved into a pot, or used to pay the credit card bill, no longer also counts as a credit on the card.", "A refund you already recorded that was counted twice is fixed automatically."]}, {"v": 175, "date": "2026-12-15", "title": "Credit card: dated for later", "notes": ["Card purchases dated after the next bill, for example a trip booking dated on the trip, now show as Dated for later on the credit card card, with the total on the card including them."]}, {"v": 174, "date": "2026-12-15", "title": "Refund: move it on", "notes": ["On Received you can always move part of the refund on: into any savings pot, a new savings account, or the credit card bill.", "What you do not place goes back to the pot it was paid from, or stays in the account you chose."]}, {"v": 173, "date": "2026-12-15", "title": "Refund: choose where it arrived", "notes": ["On Received you can now always choose where the refund arrived, also for costs paid from a savings pot.", "Choose the pot it came from, an account or card, or split it into other pots."]}, {"v": 172, "date": "2026-12-15", "title": "Move a booking to another trip", "notes": ["In a cancelled trip's refunds, tap Move to another trip on any cost, for example a flight you change to a new date.", "The amount already paid moves with it, so nothing counts twice. You can add the extra you pay for the change at the same time."]}, {"v": 171, "date": "2026-12-15", "title": "Cancelled trips and refunds", "notes": ["New Cancel trip button on a trip: cancelled before it started, or cut short while you were away.", "Say how much of each cost comes back. The trip shows paid, refund expected, received, still to come and lost.", "Add flights or hotels you paid before the trip. Refunds due show in Money you are expecting.", "Tap Received when a refund arrives: choose where it arrived, then optionally split it into savings pots or the credit card bill."]}, {"v": 170, "date": "2026-12-05", "title": "Bills: paid from", "notes": ["Each monthly bill now has a Paid from choice: ABN AMRO bank, ING Betaalpas or the ABN credit card.", "Bills paid from the credit card count as card purchases on the next card bill, not as taken from the bank.", "Changing it also updates this salary month's entries for that bill."]}, {"v": 169, "date": "2026-12-04", "title": "Seasonal themes", "notes": ["Six seasonal themes: Winter, New Year, Late winter, Spring, Summer and Autumn, each in light and dark.", "Auto follows the date. Pick any theme, or Classic, in Settings under Appearance.", "The opening screen, charts, buttons and the tab bar follow the theme.", "Snow on Winter, slow sparkles on New Year; none with Reduce Motion."]}, {"v": 168, "date": "2026-12-03", "title": "Cards used this period", "notes": ["The Account or card filter now lists only the cards and accounts used in the period you are viewing.", "ABN AMRO Betaalpas always means the ABN AMRO bank account. Different spellings are merged automatically.", "Number-only cards now read Card ending 1893."]}];</script>
 <script>
 /* Pocket Ledger logic: pure functions, no DOM. */
 (function (root) {
@@ -5265,7 +5265,9 @@ function onAction(act, el) {
       const to = pot ? '' : toRaw, all = $('#rg-all') && $('#rg-all').checked;
       mutate(function () {
         const e = { id: L.uid(), d: d, m: 'Refund: ' + x.m, c: x.c, a: -amt, src: 'refund', pin: t.id, rfOf: x.id };
-        const card = to || x.card; if (card) e.card = card;
+        const card = pot ? '' : (to || x.card); if (card) e.card = card;
+        if (pot) e.rto = 'pot'; else if (sp && sp.cc) e.rto = 'cc';
+        if (e.card && sp && sp.cc && L.isCredit(S.profile, e.card)) delete e.card;
         addTx(e);
         x.rfGot = Math.round(((Number(x.rfGot) || 0) + amt) * 100) / 100;
         if (x.rf == null || x.rf < x.rfGot) x.rf = x.rfGot;
@@ -6479,6 +6481,20 @@ function tidyTwo() {
   });
   if (n) setTimeout(function () { toast('Tidied: BBma is no longer a fixed \u20ac300 bill, the \u20ac45 is filed under BBma'); render(); }, 900);
 }
+function tidyRefundCard() {
+  if (demo || VIEWING || S.profile.rfFix175) return;
+  const pays = (S.profile.credit && S.profile.credit.pays) || [];
+  let n = 0;
+  mutate(function () {
+    Object.keys(S.months).forEach(function (k) {
+      (S.months[k] || []).forEach(function (t) {
+        if (t.src === 'refund' && t.card && L.isCredit(S.profile, t.card) && pays.some(function (p) { return p.date === t.d && Math.abs(Number(p.amount) + Number(t.a)) < 2; })) { delete t.card; t.rto = 'cc'; n++; markMonth(k); }
+      });
+    });
+    S.profile.rfFix175 = 1; markProfile();
+  });
+  if (n) setTimeout(function () { toast('Fixed a refund that was counted twice on the credit card'); render(); }, 900);
+}
 function tidyThree() {
   if (demo || VIEWING || (S.profile.tidy || 0) >= 3) return;
   mutate(function () {
@@ -6578,7 +6594,7 @@ async function boot() {
   loaded = true;
   if (OFFLINE) { try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) { /* ignore */ } }
   applyPeriod(); viewKey = NOW_KEY;
-  repairBills(); splitRent(); ensureBills(); ensureEvents(); fixSavingsMoves(); tidyOnce(); tidyTwo(); tidyThree(); tidyFour(); tidyFive(); tidySix(); tidySeven(); tidyCanon();
+  repairBills(); splitRent(); ensureBills(); ensureEvents(); fixSavingsMoves(); tidyOnce(); tidyTwo(); tidyThree(); tidyFour(); tidyFive(); tidySix(); tidySeven(); tidyCanon(); tidyRefundCard();
   if (!demo) syncAll();
   setNote(loadFailed ? 'Could not load saved data' : Store.mode === 'db' ? 'Saved' : saveNote || 'Saved in this browser');
   render();
