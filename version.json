@@ -1,1 +1,1 @@
-{"bid": "2026-12-19 20:25:59", "v": 179, "title": "Fix an entry's currency", "notes": ["Edit an entry and change Paid in, for example from USD to TWD. The euro amount is worked out from the trip rate.", "Statement imports can now use any trip currency, not only the second currency."]}
+{"bid": "2026-12-19 21:38:21", "v": 180, "title": "Fix: change currency to the right trip", "notes": ["Changing an entry's Paid in to TWD now finds your Taiwan trip, even if the import put the entry on an automatic USD trip.", "The empty automatic USD trip is removed."]}
