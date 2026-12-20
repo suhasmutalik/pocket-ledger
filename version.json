@@ -1,1 +1,1 @@
-{"bid": "2026-12-18 01:05:08", "v": 178, "title": "Income: paid into account", "notes": ["Adding income now asks Paid into account, and saves it with the income.", "The expense-only boxes (trip, savings pot, paid back by employer) no longer show for income."]}
+{"bid": "2026-12-19 20:25:59", "v": 179, "title": "Fix an entry's currency", "notes": ["Edit an entry and change Paid in, for example from USD to TWD. The euro amount is worked out from the trip rate.", "Statement imports can now use any trip currency, not only the second currency."]}
