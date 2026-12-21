@@ -1,1 +1,1 @@
-{"bid": "2026-12-20 03:41:55", "v": 181, "title": "Fix: Apple Pay taps in Taiwan dollars", "notes": ["Apple Pay taps written as NT$150 or TWD 150 are now read as Taiwan dollars. Before, the dollar sign made every one USD.", "Also recognised: HK$, S$, NZ$, baht, yuan, won, and more currency codes."]}
+{"bid": "2026-12-20 23:48:45", "v": 182, "title": "Credit card: next bill, not due yet", "notes": ["When your last statement is paid, the card now says Next bill so far and Not due yet, instead of You still owe."]}
