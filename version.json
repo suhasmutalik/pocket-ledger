@@ -1,1 +1,1 @@
-{"bid": "2026-12-21 23:37:21", "v": 186, "title": "Credit card: simple running balance", "notes": ["You owe = everything spent on the card minus what you paid.", "Any amount you pay is taken off, and you can edit it.", "Below it shows total spent this billing period."]}
+{"bid": "2026-12-22 00:15:46", "v": 187, "title": "Credit card: spent minus paid", "notes": ["Big number = total spent minus total paid.", "Below it: total spent this billing period."]}
