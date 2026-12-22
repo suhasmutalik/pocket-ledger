@@ -1,1 +1,1 @@
-{"bid": "2026-12-22 00:43:41", "v": 189, "title": "Plan: better trip guess", "notes": ["Trip guess now separates what is already booked from the days still to come.", "Shows days times daily amount."]}
+{"bid": "2026-12-22 00:57:31", "v": 190, "title": "Plan: approve before taking from a pot", "notes": ["Moves from a pot ask for your approval first.", "After you approve, the pot and the account balances update. Undo puts them back."]}
